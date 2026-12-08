@@ -15,7 +15,7 @@
  *  - useSectionCut() → deterministic THREE.Plane sweeping across the model
  *  - createToonMaterial() → imperative version for InstancedMesh / pooling
  *
- * Copy to: src/components/materials/ToonMaterial.tsx
+ * Part of the caritukang kit: <slug>/kit/lib/ToonMaterial.tsx
  */
 import React, {useMemo} from 'react';
 import * as THREE from 'three';

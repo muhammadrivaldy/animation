@@ -49,8 +49,8 @@
 - Bagian setelah detik ±14 (menu, login, pemilih akun Google) **tidak dipakai** karena menampilkan data akun pribadi.
 
 **VO (ElevenLabs, suara "Jonathan Wiratama", model eleven_v4):**
-- Take terpilih ada di `public/vo/01-hook.mp3` … `11-cta.mp3` (loudness −15 LUFS).
-- Semua take (2 per bagian) disimpan di `assets/audio/vo-takes/`. Untuk ganti take, salin file lain ke `public/vo/` dengan nama yang sama. Kalau durasinya beda, cek ulang timing di `src/detail/hook/timing.ts`.
+- Take terpilih ada di `public/cakar-ayam/vo/01-hook.mp3` … `11-cta.mp3` (loudness −15 LUFS); versi cepat di `public/cakar-ayam/vo-fast/`.
+- Semua take (2 per bagian) disimpan di `assets/audio/cakar-ayam/vo-takes/` (lokal, tidak di git). Untuk ganti take, salin file lain ke `public/cakar-ayam/vo/` dengan nama yang sama, lalu bikin ulang `vo-fast/`. Kalau durasinya beda, cek ulang timing di `cakar-ayam/timing.ts`.
 - Total VO ±62 detik, jadi video sekarang **71,6 detik**. Waktu di tabel atas = waktu cerita (story clock). Waktu nyata ada di `timing.ts`.
 
 **SFX (ElevenLabs Sound Effects v3):**

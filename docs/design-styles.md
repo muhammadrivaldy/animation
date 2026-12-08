@@ -2,12 +2,14 @@
 
 Panggil gaya dengan **nama** atau **kode**-nya, misalnya: *"pakai style Blueprint X-Ray"* atau *"style D"*.
 Semua gaya memakai scene dan geometri yang sama; yang berubah cuma material, garis, cahaya, dan tampilan teks.
-Definisinya ada di `src/detail/problem/themes.ts` (`THEMES[id]`).
+Definisinya ada di `cakar-ayam/kit/lib/themes.ts` (`THEMES[id]`, salinan yang sama di skill `caritukang-video/templates/kit/lib/themes.ts`).
 
 Contoh render (scene *Masalah #1 — rumah tanpa pondasi*): `out/styles/<id>.png`
 
+Scene preview `Masalah1` (dulu di `src/detail/problem/SinkingHouse.tsx`) sudah dihapus. Kodenya masih ada di git commit `6f33314`:
+
 ```bash
-npx remotion still src/index.ts Masalah1 out/styles/blueprint.png --frame=30 --props='{"style":"blueprint"}'
+git show 6f33314:src/detail/problem/SinkingHouse.tsx
 ```
 
 ---
@@ -77,7 +79,7 @@ npx remotion still src/index.ts Masalah1 out/styles/blueprint.png --frame=30 --p
 Contoh: `out/styles/tilt-shift.png`
 
 ```bash
-npx remotion still src/index.ts HookTiltShift out/styles/tilt-shift.png --frame=570
+npx remotion still cakar-ayam/index.ts HookTiltShift out/styles/tilt-shift.png --frame=570
 ```
 
 ## F · 3D Construction Explainer (`explainer`)
@@ -95,7 +97,7 @@ npx remotion still src/index.ts HookTiltShift out/styles/tilt-shift.png --frame=
 Contoh: `out/styles/construction-explainer.png`
 
 ```bash
-npx remotion still src/index.ts HookExplainer out/styles/construction-explainer.png --frame=570
+npx remotion still cakar-ayam/index.ts HookExplainer out/styles/construction-explainer.png --frame=570
 ```
 
 ---

@@ -1,6 +1,6 @@
 ---
 name: caritukang-video
-description: Plan and produce a caritukang.co explainer video (Indonesian, 9:16, ~60 s, masalah→solusi, ElevenLabs VO + SFX, Site Cutaway 3D in Remotion + R3F) for a new home-building / renovation topic, reusing the locked look of the "Pondasi Cakar Ayam" video. Use when the user mentions this skill, "video caritukang", "video topik baru kayak cakar ayam", "bikin video masalah solusi", or asks for a new topic video that ends with the caritukang.co invitation. Takes precedence over house-construction-3d-explainer for these videos.
+description: Plan and produce a caritukang.co explainer video (Indonesian, 9:16, ~60 s, masalah→solusi, ElevenLabs VO + SFX, Site Cutaway 3D in Remotion + R3F) for a new home-building / renovation topic, reusing the locked look of the "Pondasi Cakar Ayam" video. Use when the user mentions this skill, "video caritukang", "video topik baru kayak cakar ayam", "bikin video masalah solusi", or asks for a new topic video that ends with the caritukang.co invitation. Use it for any new construction explainer video in this repo.
 ---
 
 # caritukang explainer video

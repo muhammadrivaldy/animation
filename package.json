@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "studio": "remotion studio src/index.ts",
-    "still": "remotion still src/index.ts HouseExplainer",
-    "render": "remotion render src/index.ts HouseExplainer out/rumah.mp4 --codec=h264 --crf=18",
+    "studio": "remotion studio cakar-ayam/index.ts",
+    "still": "remotion still cakar-ayam/index.ts CakarAyamFast",
+    "render": "remotion render cakar-ayam/index.ts CakarAyamFast out/cakar-ayam-fast-63s.mp4 --codec=h264 --crf=18",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
