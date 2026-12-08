@@ -8,7 +8,14 @@
     "skipLibCheck": true,
     "noEmit": true,
     "esModuleInterop": true,
-    "lib": ["DOM", "ES2020"]
+    "lib": [
+      "DOM",
+      "ES2020"
+    ]
   },
-  "include": ["cakar-ayam", "remotion.config.ts"]
+  "include": [
+    "cakar-ayam",
+    "banjir-rumah",
+    "remotion.config.ts"
+  ]
 }
