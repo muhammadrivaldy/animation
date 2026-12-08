@@ -97,22 +97,22 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
   - Write numbers as words ("satu sampai satu setengah meter", "lima senti").
   - Write the domain as "caritukang titik ko" so it is read the Indonesian way. Writing "co" gives an English reading, which was rejected.
 - **Processing:** loudnorm `I=-15:TP=-1.5:LRA=11` at 44.1 kHz in mp3 at 192k (`scripts/audio.sh vo`).
-- **Speed:** lay out the edit at natural VO pace (the Full cut). The deliverable is the **Fast cut**:
-  - `FAST_TARGET = 63` s and `FAST_SPEED = REAL_TOTAL / 63`.
-  - Everything is played at that speed. The VO is pre-tempo'd with `atempo` (pitch kept) into `<slug>/vo-fast/`.
+- **Pace (locked, user 2026-12-08): `PACE = 1.14` for every video, picture and VO alike. One version only** (no natural-pace "Full" cut, no second VO folder):
+  - Timing is written in VO-take seconds; the composition plays the whole edit at 1.14×, and `<slug>/vo/` holds the takes already tempo'd by 1.14 with `atempo` (pitch kept), so picture and voice stay in sync.
+  - The length is **not** locked: `DURATION = REAL_TOTAL / PACE`. More content gives a longer video at the same pace.
   - SFX keep their own speed; only their cue times scale.
-- **Pace (locked to the cakar ayam video):**
+- **Pace (reference numbers from the cakar ayam video):**
 
-  | | Cakar ayam (reference) | Target for new topics |
+  | | Cakar ayam (4 pairs) | Rule for new topics |
   |---|---|---|
-  | VO words (numbers as words, "titik ko" = 2) | 130 | 125–130 |
-  | Natural VO, sum of the 11 files | 62.0 s | 60–62 s |
-  | Natural edit `REAL_TOTAL` (VO + gaps + 2 s loop back) | 71.6 s | 70–72 s |
-  | `FAST_SPEED` | 1.1365× | ≈ 1.13–1.15× |
-  | Fast cut | 63.0 s | 63 s |
+  | VO words (numbers as words, "titik ko" = 2) | 130 | per-section budget × number of pairs (planning.md) |
+  | Natural VO, sum of the 11 files | 62.0 s | about 2.1 words/s |
+  | Natural edit `REAL_TOTAL` (VO + gaps + 2 s loop back) | 71.6 s | VO + the same short gaps (about 0.25 s between lines) |
+  | `PACE` | 1.14× | **1.14×** (locked, picture and VO) |
+  | Video | 62.8 s | `REAL_TOTAL / PACE` (follows the content) |
 
-  - Speech in the fast cut is about 2.4 words/s.
-  - If `REAL_TOTAL` lands outside 70–72 s, fix the script length (or the gaps). Never move `FAST_TARGET`: a shorter script would give a slower-feeling cut, a longer one a rushed VO.
+  - Speech in the video is about 2.4 words/s.
+  - Never change the pace to hit a target duration. To change the length, add or drop pairs.
 
 ## 6. caritukang.co outro (locked)
 
@@ -136,7 +136,7 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 - **Claims:** the only features ever claimed are finding a tukang online and checking or leaving reviews (positive or negative).
 - **Privacy:** never use the raw recording past 12.6 s, because it shows Google account names and emails.
 
-## Default structure (the usual shape; it may change with the topic)
+## Default structure (the usual shape; it may change with the topic; any number of pairs)
 
 ```
 hook (problem shown first)
@@ -152,6 +152,8 @@ hook (problem shown first)
 
 ## Rejected (don't bring these back)
 
+_Length is no longer a rejection rule (user, 2026-12-08). An early ~100 s draft felt too long at natural pace; the 1.14× pace is the fix, and the length now follows the number of pairs._
+
 - Tilt-Shift Miniature (E) and 3D Construction Explainer (F) looks.
 - Big captions, off-centre captions, trailing punctuation.
 - MASALAH/SOLUSI corner chips.
@@ -159,4 +161,3 @@ hook (problem shown first)
 - A U-shaped cakar ayam mat. It must be a full square double mat with stek and sengkang.
 - Pouring before checking verticality.
 - An English-sounding "dot co" or "co".
-- Videos around 100 s (too long).

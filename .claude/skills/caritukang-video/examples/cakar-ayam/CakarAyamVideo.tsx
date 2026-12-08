@@ -20,7 +20,7 @@ import {CREEP, Dust, FOG, IO, JOLT, type Key, Lamp, Load, SHOTS, WHIP, lerp3, no
 import {BrandTag, QuickCaptions} from './kit/QuickCaptions';
 import {EV, SEC, pop, ramp, secAt} from './story';
 import {CtaPhone, Disclaimer, RecapCards, RewindOverlay, TopicHeader} from './kit/BrandKit';
-import {BRAND_PULSE, CAPTIONS, SFX, VO, realT, storyT} from './timing';
+import {BRAND_PULSE, CAPTIONS, PACE, SFX, VO, realT, storyT} from './timing';
 import {VO_FILES} from './vo';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -216,13 +216,13 @@ const SCREEN_LEN = realT(SEC.cta[1] - 0.15) - SCREEN_AT;
 // Composition
 // ---------------------------------------------------------------------------
 
-/** `speed` > 1 plays the whole edit faster (VO from ./vo-fast, pre-tempo'd by the same factor). */
-export const CakarAyamVideo: React.FC<{speed?: number}> = ({speed = 1}) => {
+/** One cut: the whole edit plays at PACE (1.14×); ./vo is pre-tempo'd by the same factor, so picture and VO stay in sync. */
+export const CakarAyamVideo: React.FC = () => {
 	const {width, height, fps} = useVideoConfig();
 	const frame = useCurrentFrame();
-	const real = (frame / fps) * speed;
-	const captions = useMemo(() => CAPTIONS.map((c) => ({...c, t: c.t / speed, end: c.end === undefined ? undefined : c.end / speed})), [speed]);
-	const voSet = VO_FILES[speed === 1 ? 'vo' : 'vo-fast']; // bundled from ./vo and ./vo-fast (see vo.ts)
+	const real = (frame / fps) * PACE;
+	const captions = useMemo(() => CAPTIONS.map((c) => ({...c, t: c.t / PACE, end: c.end === undefined ? undefined : c.end / PACE})), []);
+	const voSet = VO_FILES; // bundled from ./vo (see vo.ts), already at PACE
 	const t = storyT(real); // the scene runs on the story clock, warped to fit the VO
 	const flash = interpolate(t, [JOLT, JOLT + 0.05, JOLT + 0.25], [0, 0.35, 0], clamp);
 	// hard cuts get a 2-frame white blink to feel like an edit, not a glitch
@@ -246,17 +246,17 @@ export const CakarAyamVideo: React.FC<{speed?: number}> = ({speed = 1}) => {
 			<RewindOverlay t={t} at={REWIND} />
 			<TopicHeader t={t} fps={fps} tag="PONDASI" title="CAKAR AYAM" subtitle="4 hal biar rumah nggak miring" hide={SEC.cta} />
 			<RecapCards t={t} fps={fps} items={RECAP} win={SEC.recap} />
-			<CtaPhone t={t} fps={fps} speed={speed} win={SEC.cta} screenAt={SCREEN_AT} screenLen={SCREEN_LEN} />
+			<CtaPhone t={t} fps={fps} speed={PACE} win={SEC.cta} screenAt={SCREEN_AT} screenLen={SCREEN_LEN} />
 			<Disclaimer t={t} win={[SEC.m2[0], SEC.s4[1]]} text="Ukuran tipikal rumah 1 lantai · ikuti gambar struktur & saran ahli" />
 			<QuickCaptions chunks={captions} />
 			<BrandTag pulse={real >= BRAND_PULSE[0] && real < BRAND_PULSE[1] ? Math.sin(((real - BRAND_PULSE[0]) / (BRAND_PULSE[1] - BRAND_PULSE[0])) * Math.PI) : 0} />
 			{VO.filter((v) => voSet[v.file]).map((v) => (
-				<Sequence key={v.file} from={Math.round((v.at / speed) * fps)} layout="none">
+				<Sequence key={v.file} from={Math.round((v.at / PACE) * fps)} layout="none">
 					<Html5Audio src={voSet[v.file]} />
 				</Sequence>
 			))}
 			{SFX.map((x, i) => (
-				<Sequence key={i} from={Math.round((x.at / speed) * fps)} layout="none">
+				<Sequence key={i} from={Math.round((x.at / PACE) * fps)} layout="none">
 					<Html5Audio src={staticFile(`sfx/${x.file}.mp3`)} volume={x.vol} />
 				</Sequence>
 			))}

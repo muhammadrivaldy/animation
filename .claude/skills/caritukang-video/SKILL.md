@@ -1,6 +1,6 @@
 ---
 name: caritukang-video
-description: Plan and produce a caritukang.co explainer video (Indonesian, 9:16, ~60 s, masalah→solusi, ElevenLabs VO + SFX, Site Cutaway 3D in Remotion + R3F) for a new home-building / renovation topic, reusing the locked look of the "Pondasi Cakar Ayam" video. Use when the user mentions this skill, "video caritukang", "video topik baru kayak cakar ayam", "bikin video masalah solusi", or asks for a new topic video that ends with the caritukang.co invitation. Use it for any new construction explainer video in this repo.
+description: Plan and produce a caritukang.co explainer video (Indonesian, 9:16, masalah→solusi, ElevenLabs VO + SFX, Site Cutaway 3D in Remotion + R3F) for a new home-building / renovation topic, reusing the locked look of the "Pondasi Cakar Ayam" video. Use when the user mentions this skill, "video caritukang", "video topik baru kayak cakar ayam", "bikin video masalah solusi", or asks for a new topic video that ends with the caritukang.co invitation. Use it for any new construction explainer video in this repo.
 ---
 
 # caritukang explainer video
@@ -10,14 +10,14 @@ A repeatable pipeline. This skill folder is self-contained:
 | Path (inside this skill) | What |
 |---|---|
 | `templates/kit/` | The locked kit: captions, BrandTag, TopicHeader, recap, CTA phone, stage/camera helpers, neighbourhood, house, soil, materials (`lib/`). Copied into every video, never edited per video. |
-| `examples/cakar-ayam/` | The finished reference video **Pondasi Cakar Ayam**: `script.md` (approved plan) + all its code. Final cut `out/cakar-ayam-fast-63s.mp4`. |
+| `examples/cakar-ayam/` | The finished reference video **Pondasi Cakar Ayam**: `script.md` (approved plan) + all its code. Render `out/cakar-ayam.mp4` (4 pairs, 62.8 s at 1.14×). |
 | `scripts/scaffold.sh` | Creates a new video folder at the repo root from the kit + example. |
 | `scripts/audio.sh`, `scripts/sheet.sh` | VO/SFX processing, still contact sheets. |
 | `references/` | Locked specs, planning templates, production steps. |
 
 **Repo layout: one video per root folder.** Each video lives in `<repo root>/<slug>/` with its own `index.ts`, `Root.tsx`, scenes, `script.md` and a copy of `kit/`. Only `public/` is shared:
-`public/sfx/` (SFX library) and `public/caritukang-screen.mp4` serve every video. A video's own VO lives inside its folder (`<slug>/vo`, `<slug>/vo-fast`) and is bundled through the generated `<slug>/vo.ts`.
-Render with `npx remotion render <slug>/index.ts <Name>Fast …` from the repo root.
+`public/sfx/` (SFX library) and `public/caritukang-screen.mp4` serve every video. A video's own VO lives inside its folder (`<slug>/vo`, already at the 1.14× pace) and is bundled through the generated `<slug>/vo.ts`.
+Render with `npx remotion render <slug>/index.ts <Name> out/<slug>.mp4 …` from the repo root. Each video has **one** composition and one output; never build a second "full"/"fast" version.
 
 Talk to the user in casual Indonesian ("gue/lu"). The narration speaks to the viewer as "kamu".
 
@@ -33,7 +33,7 @@ Exact values and code live in **`references/locked-specs.md`**. Read it before w
    - Voice and model: ElevenLabs "Jonathan Wiratama" (`QC3gSHMyKh8m20lGyUNZ`), `eleven_v4`.
    - Fixed tags: `[dramatically]` on the hook, `[excited]` on the first solusi, `[warmly]` on the CTA.
    - Write numbers as words. Write the domain as **"caritukang titik ko"**.
-   - Speed: build at natural pace (about 125–130 words, natural edit 70–72 s), then deliver the **fast cut, 63 s at about 1.14×**, the cakar ayam pace. The whole edit, VO included, is sped up uniformly.
+   - **Pace is locked at 1.14×, length is not.** Time everything from the VO takes, then the one composition plays the whole edit, VO included, at 1.14× (`PACE`), with `vo/` pre-tempo'd by the same factor so picture and VO always match. The video's length follows the content.
 6. **caritukang.co outro.** Locked CTA lines plus the phone showing `public/caritukang-screen.mp4`, then the camera glides back to shot 1. Mention only these features: finding a tukang online and reviews.
 
 Per topic, only the **content** changes: the header text, the script, the scenes and setting, the recap items, and the topic-specific SFX.
@@ -44,7 +44,7 @@ Go one phase at a time. End each phase with a short question and wait for the us
 
 1. **Pendalaman topik.**
    - Who the viewer is, and the one core message.
-   - 3–4 real, common problems, each paired with its fix.
+   - Real, common problems, each paired with its fix. There is no fixed number of pairs: use as many as the topic needs, and give the estimated length (planning.md).
    - Typical numbers, always phrased with "biasanya/sekitar".
    - Myths, and the safety disclaimer line.
    - A proposed header: tag, title, subtitle.
@@ -52,7 +52,7 @@ Go one phase at a time. End each phase with a short question and wait for the us
 2. **Script.**
    - Format: the table `# | Waktu | Visual | Caption | Narasi (VO) | SFX`.
    - Structure: hook (problem first) → MASALAH/SOLUSI ×N → rangkuman → the locked CTA.
-   - Check the word budget (planning.md) so the fast cut lands at about 63 s.
+   - Keep each line inside its per-section word budget (planning.md) and state the estimated video length.
 3. **Visual per section (teks).** For each section, describe:
    - the shot and camera move;
    - what moves, and on which spoken word;
@@ -70,9 +70,9 @@ When all four are approved, scaffold the folder (Phase B step 1) and save the pl
 Follow **`references/production.md`** step by step. In short:
 
 1. **Scaffold the topic folder.**
-   - Run `scripts/scaffold.sh <slug> <Name>`. It creates `<root>/<slug>/` (a working copy of the cakar ayam example, renamed, plus `kit/`) with empty `vo/` and `vo-fast/` and an empty `vo.ts`.
+   - Run `scripts/scaffold.sh <slug> <Name>`. It creates `<root>/<slug>/` (a working copy of the cakar ayam example, renamed, plus `kit/`) with an empty `vo/` and an empty `vo.ts`.
    - Then rewrite `story.ts`, `timing.ts`, `<Name>Video.tsx` and replace `Footing.tsx` with the topic's own scene files. Import the kit only through `./kit/…`; never edit `kit/` per video.
-   - `Root.tsx` already registers `<Name>Fast` and `<Name>Full`.
+   - `Root.tsx` already registers the one composition, `<Name>`.
 2. **Build and check the scenes.** Build the scenes on the story clock. Check them with still contact sheets before any audio.
 3. **Make the VO.**
    - Tell the user the estimated ElevenLabs credits in one line first.
@@ -85,10 +85,10 @@ Follow **`references/production.md`** step by step. In short:
    - VO start times.
    - Captions built from the word starts.
    - SFX cues and the brand pulse.
-6. **Render both cuts.**
-   - Render `<Name>Full`, then build `<slug>/vo-fast/` with `audio.sh fast`, rerun `audio.sh index <slug>` and render `<Name>Fast`.
+6. **Render the video.**
+   - Render `<Name>` to `out/<slug>.mp4` (one render, one deliverable).
    - Verify duration, loudness (about −15 LUFS) and frames.
-   - Send the fast cut.
+   - Send `out/<slug>.mp4`.
 
 ## Rules that bite
 

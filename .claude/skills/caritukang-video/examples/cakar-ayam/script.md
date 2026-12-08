@@ -5,9 +5,9 @@
 > - Ajakan berhenti di "…sebelum memesan yaa".
 > - Di akhir, kamera kembali ke shot pembuka supaya video terasa nyambung saat di-loop.
 >
-> Composition: `CakarAyamFull` → `out/cakar-ayam-full.mp4`. Waktu di bawah masih perkiraan; nanti disesuaikan dengan panjang VO.
+> Composition: `CakarAyam` → `out/cakar-ayam.mp4`. Waktu di bawah masih perkiraan; nanti disesuaikan dengan panjang VO.
 
-**Format:** Reels/TikTok 9:16 · ±60 detik · VO + caption cepat, sapaan "kamu"
+**Format:** Reels/TikTok 9:16 · ±63 detik (4 pasangan, pace 1.14×) · VO + caption cepat, sapaan "kamu"
 **Gaya visual:** Site Cutaway (potongan tanah). Header "PONDASI · CAKAR AYAM — 4 hal biar rumah nggak miring", tag **caritukang.co** di bawah caption.
 **Caption:** 1–3 kata per potong, tanpa titik/koma di akhir. Kata penting diberi kotak warna: merah = masalah, kuning = istilah, hijau = solusi.
 
@@ -36,7 +36,7 @@
 
 **Catatan VO:**
 - Tulis angka sebagai kata ("satu sampai satu setengah meter", "lima senti").
-- Ucapkan "caritukang titik co".
+- Ucapkan "caritukang titik ko" (ko seperti di "kotak"; "co" dibaca gaya Inggris dan ditolak).
 - Generate per bagian (11 file) supaya bisa diulang per kalimat.
 
 ## Aset
@@ -49,8 +49,8 @@
 - Bagian setelah detik ±14 (menu, login, pemilih akun Google) **tidak dipakai** karena menampilkan data akun pribadi.
 
 **VO (ElevenLabs, suara "Jonathan Wiratama", model eleven_v4):**
-- Take terpilih ada di `cakar-ayam/vo/01-hook.mp3` … `11-cta.mp3` (loudness −15 LUFS); versi cepat di `cakar-ayam/vo-fast/`. Keduanya di-import lewat `cakar-ayam/vo.ts`.
-- Semua take (2 per bagian) disimpan di `assets/audio/cakar-ayam/vo-takes/` (lokal, tidak di git). Untuk ganti take, salin file lain ke `cakar-ayam/vo/` dengan nama yang sama, lalu bikin ulang `vo-fast/` dan jalankan `audio.sh index cakar-ayam`. Kalau durasinya beda, cek ulang timing di `cakar-ayam/timing.ts`.
+- Take terpilih ada di `cakar-ayam/vo/01-hook.mp3` … `11-cta.mp3` (loudness −15 LUFS, sudah dipercepat 1,14×). Di-import lewat `cakar-ayam/vo.ts`. Cuma ada satu versi VO.
+- Semua take (2 per bagian) disimpan di `assets/audio/cakar-ayam/vo-takes/` (lokal, tidak di git). Untuk ganti take, proses take mentahnya dengan `audio.sh vo <take> cakar-ayam/vo/<nama>.mp3` (loudnorm + 1,14×), lalu jalankan `audio.sh index cakar-ayam`. Kalau durasinya beda, cek ulang timing di `cakar-ayam/timing.ts`.
 - Total VO ±62 detik, jadi video sekarang **71,6 detik**. Waktu di tabel atas = waktu cerita (story clock). Waktu nyata ada di `timing.ts`.
 
 **SFX (ElevenLabs Sound Effects v3):**
@@ -65,7 +65,6 @@
 
 Caption diambil dari timestamp per kata (transkrip Scribe).
 
-**Versi final (dipilih 2026-12-08):** `out/cakar-ayam-fast-63s.mp4`, composition `CakarAyamFast`, 63 detik.
-- Seluruh edit dipercepat 1,14× (`FAST_SPEED` di `timing.ts`). VO-nya diambil dari `public/vo-fast/`.
-- Kalau VO di `public/vo/` diganti, buat ulang versi cepatnya dengan `ffmpeg -af atempo=<FAST_SPEED>`.
-- VO ajakan sekarang diucapkan "caritukang titik ko".
+**Versi final:** composition `CakarAyam`, satu versi saja.
+- Seluruh edit, termasuk VO, diputar 1,14× (`PACE` di `timing.ts`); file di `cakar-ayam/vo/` sudah dipercepat dengan faktor yang sama.
+- Render: `out/cakar-ayam.mp4`, 62,8 detik di pace 1,14×. Versi yang disetujui sebelumnya (1,1365×, 63 detik) sudah dihapus.

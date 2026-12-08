@@ -62,11 +62,13 @@ const WARP: [number, number][] = [
 ];
 
 export const REAL_TOTAL = WARP[WARP.length - 1][0];
-export const DURATION = Math.round(REAL_TOTAL * FPS);
-/** Fast cut (~63 s): everything, VO included, plays this much faster. */
-export const FAST_TARGET = 63;
-export const FAST_SPEED = REAL_TOTAL / FAST_TARGET;
-export const FAST_DURATION = Math.round(FAST_TARGET * FPS);
+/**
+ * PACE (locked, 1.14×): everything here is timed in VO-take seconds (Scribe word starts of the takes as
+ * generated); the video plays the whole edit, VO included, this much faster. ./vo holds the takes already
+ * tempo'd by PACE (audio.sh vo), so picture and voice stay in sync. One version only.
+ */
+export const PACE = 1.14;
+export const DURATION = Math.round((REAL_TOTAL / PACE) * FPS);
 
 const lerpTable = (x: number, from: 0 | 1) => {
 	const to = 1 - from;
@@ -83,7 +85,7 @@ export const storyT = (real: number) => lerpTable(real, 0);
 /** Story seconds → real seconds. */
 export const realT = (story: number) => lerpTable(story, 1);
 
-/** VO lines: file in public/vo, start on the real clock. */
+/** VO lines: file in ./vo (bundled via vo.ts), start on the real clock. */
 export const VO: {file: string; at: number}[] = [
 	{file: '01-hook', at: 0.2},
 	{file: '02-m1', at: 4.7},

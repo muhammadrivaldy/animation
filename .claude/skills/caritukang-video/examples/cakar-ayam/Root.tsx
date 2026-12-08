@@ -2,14 +2,12 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {CakarAyamVideo} from './CakarAyamVideo';
 import {FPS} from './story';
-import {DURATION, FAST_DURATION, FAST_SPEED} from './timing';
+import {DURATION} from './timing';
 
-/** Render from the repo root: npx remotion render cakar-ayam/index.ts CakarAyamFast out/cakar-ayam-fast-63s.mp4 */
+/** Render from the repo root: npx remotion render cakar-ayam/index.ts CakarAyam out/cakar-ayam.mp4 */
 export const Root: React.FC = () => (
 	<>
-		{/* FINAL cut (~63 s): VO pre-tempo'd into ./vo-fast */}
-		<Composition id="CakarAyamFast" component={CakarAyamVideo} durationInFrames={FAST_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{speed: FAST_SPEED}} />
-		{/* natural VO pace (~71.6 s), kept for comparison */}
-		<Composition id="CakarAyamFull" component={CakarAyamVideo} durationInFrames={DURATION} fps={FPS} width={1080} height={1920} defaultProps={{speed: 1}} />
+		{/* the one and only cut: whole edit at PACE (1.14×), VO pre-tempo'd in ./vo */}
+		<Composition id="CakarAyam" component={CakarAyamVideo} durationInFrames={DURATION} fps={FPS} width={1080} height={1920} />
 	</>
 );

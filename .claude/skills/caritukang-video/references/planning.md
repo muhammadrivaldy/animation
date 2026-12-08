@@ -13,7 +13,7 @@ The worked example for every template is `examples/cakar-ayam/script.md` (inside
 ```
 **Topik:** <nama>, untuk <siapa: pemilik rumah yang mau bangun/renovasi>
 **Pesan inti:** <1 kalimat, contoh "Cakar ayam yang benar = rumah nggak miring">
-**Masalah umum → solusi** (pilih 3–4):
+**Masalah umum → solusi** (sebanyak yang topiknya butuh; tiap pasangan menambah sekitar 11 detik):
 1. <masalah nyata, terlihat jelas di animasi> → <solusi konkret, bisa dicek pemilik rumah>
 2. …
 **Angka tipikal:** <ukuran/jarak/waktu, selalu "biasanya/sekitar">
@@ -36,7 +36,7 @@ Use the same columns as the cakar ayam file:
 | # | Waktu | Visual | Caption (per potong) | Narasi (VO) | SFX |
 |---|---|---|---|---|---|
 
-**Section budget.** Match the cakar ayam pace (locked-specs §5 "Pace"). At natural pace the VO runs about 2.1 words/s; the final cut is 63 s at a speed-up of about 1.14×.
+**Section budget.** Keep every line as tight as in the cakar ayam video (locked-specs §5 "Pace"). At natural pace the VO runs about 2.1 words/s; the video plays it at the locked 1.14×. The length is not fixed: it follows the number of pairs.
 
 | Section | VO words | Natural length |
 |---|---|---|
@@ -47,7 +47,17 @@ Use the same columns as the cakar ayam file:
 | Rangkuman ("<N> hal kecil, tapi nentuin rumahmu <kuat/aman> atau nggak.") | ≈ 9 | ≈ 4 s |
 | CTA (locked text, see locked-specs §6; "titik ko" counts as 2 words) | 19 | ≈ 7 s |
 
-- **Total:** about **125–130 words** (cakar ayam: 130), which gives about 60–62 s of natural VO and a natural edit of about 70–72 s. The 63 s fast cut then plays at about 1.14×. With 4 pairs, keep each line short.
+- **Estimate the length** and tell the user in A1 and A2: video seconds ≈ VO words × 0.485 (cakar ayam: 130 words → about 63 s at 1.14×).
+
+  | Pairs | VO words (hook + pairs + recap + CTA) | Video at 1.14× |
+  |---|---|---|
+  | 3 | ≈ 105 | ≈ 51 s |
+  | 4 | ≈ 130 | ≈ 63 s |
+  | 5 | ≈ 152 | ≈ 74 s |
+  | 6 | ≈ 175 | ≈ 85 s |
+
+- More pairs means a longer video, never a faster VO and never shorter lines. If the user wants it shorter, drop a pair.
+- `RecapCards` fits up to about 8 items; the recap line names the count ("<N> hal kecil, …").
 - **Caption column:** split the VO into 1–3-word chunks separated by ` · `.
   - Bold the key chunk and give its colour: red = masalah, yellow = istilah/angka, green = solusi.
   - No trailing "." or ",".
