@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Render outputs (mp4 renders, stills, contact sheets): regenerate with `npx remotion render …`
+out/
+build/
+dist/
+.remotion/
+
+# Raw source media: not needed to render
+#  - assets/recordings: raw screen recording; shows Google account data after ~14 s (only the trimmed
+#    public/caritukang-screen.mp4 is used)
+#  - assets/audio: ElevenLabs take downloads + raw SFX; the processed files used by renders live in public/
+assets/
+
+# Local Claude Code settings (per-machine permissions)
+.claude/settings.local.json
+
+# Env / secrets
+.env
+.env.*
+
+# Logs, caches, build info
+*.log
+npm-debug.log*
+*.tsbuildinfo
+.eslintcache
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

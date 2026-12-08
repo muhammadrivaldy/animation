@@ -1,0 +1,151 @@
+# Locked specs (the user approved these on 2026-12-08)
+
+Change these only when the user explicitly asks. Per topic, only the **content** fields marked ✎ change.
+
+The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` together with the kit files in `templates/kit/` named below (paths are inside this skill).
+
+---
+
+## 1. Animation style: A · Site Cutaway
+
+- **Format:** 1080×1920, 60 fps, h264 at crf 18, audio at 192k.
+- **Materials:**
+  - Every solid uses `paint(color, TEX.x)` from `mats.ts`: a 3-band `MeshToonMaterial` over procedural textures from `kit/lib/textures.ts`.
+  - Never use PBR, never load external models, never use image textures.
+- **Section cut:**
+  - The ground is cut at z = 0 with visible strata (`SoilSection.tsx`): humus, lempung, tanah keras.
+  - Pits are clip-plane holes (`pitHole`).
+  - Houses use the cutaway kit: `MainHouse.tsx`, plus `HouseKit.tsx` for doors, windows, roof, toren and AC.
+- **Lively background (always on):** `Neighborhood.tsx` (neighbour houses, poles and sagging wires, road, washing lines) and `Nature.tsx` (trees, palms, grass, bushes). Never use a plain backdrop.
+- **Look:**
+  - Sky CSS gradient: `linear-gradient(180deg, #8FBFD9 0%, #BCD8E2 30%, #E2E5DA 55%, #E6E4D6 100%)`.
+  - Fog: `FOG #E6E4D6`, from 50 to 330.
+  - Lights: `ambientLight 1.15`, `hemisphereLight 0.45 (#E4EEF2 / #CDB894)`, `directionalLight [11,21,15] 1.75` with a 4096 shadow map.
+  - Vignette: radial, `rgba(20,16,10,0.28)` at the edge.
+- **Camera:**
+  - `PerspectiveCamera` with keyed shots per section, fov 36–46.
+  - Easings: `IO` (inOut cubic) and `WHIP` (inOut poly 5).
+  - Sections hard-cut into each other, with a 2-frame white blink at 0.25 opacity.
+  - Shake comes from `noise()` on impacts.
+  - A white flash marks the hook impact.
+- **Loop:** the last section (`back`, about 2 s) glides the camera back to `SHOTS[0]`, so the video loops seamlessly.
+- **Colour language:**
+  - Problem: red `#FF3B30` / `#E5383B`, including ghost or "what if" states (translucent red).
+  - Solution: green `#2BB673`.
+  - Terms and measures: yellow `#FFD23F`.
+- **Load, pressure and force:** use `PressFrames` and `SoilRipples` from `Pressure.tsx` (descending footprint frames and semicircle ripples).
+- **Never:**
+  - 3D arrows.
+  - Label or callout cards on the 3D scene.
+  - MASALAH/SOLUSI chips.
+- **Rewind transition** (MASALAH #1 → SOLUSI #1): use `RewindOverlay` (a VHS ◀◀). The house state reverses over about 0.7 s.
+- **Detail over speed:** the user wants it "detail dan real". Show real construction steps in the correct order; for example, check verticality before pouring.
+
+## 2. CC styling: `QuickCaptions` in `QuickCaptions.tsx`
+
+- **Chunking:** 1–3 words per chunk, popping in on the spoken word. Chunk time = Scribe word start − 0.05 s. A chunk holds until the next one or its `end`.
+- **Position:**
+  - Block centre at y = 1380, horizontally centred (`left 0, width 1080`), `maxWidth 940`.
+  - Size depends on the length of the text: 66 px, then 60 px above 13 characters, then 54 px above 18 characters.
+- **Plain words:** white, weight 800, a 10 px ink stroke (`#141414`), and `textShadow 0 6px 0 rgba(0,0,0,0.3)`.
+- **Key words (`key`) become pills:**
+  - Size is +4 px, weight 900, with a 5 px ink border, radius 16, and a 6 px hard shadow.
+  - The pill rotates ±1.5°, alternating between chunks.
+  - Pill colours:
+
+    | Colour | Meaning | Background | Text |
+    |---|---|---|---|
+    | red | masalah | `#FF3B30` | white |
+    | yellow | istilah/angka | `#FFD23F` | ink |
+    | green | solusi | `#3BE08A` | ink |
+
+  - To highlight only part of a chunk, use `*word*` markup, e.g. `kolomnya ikut *MIRING*`.
+- **Animation:** spring pop (damping 11, stiffness 320, mass 0.6). Pills scale from 0.6 and plain chunks from 0.8, with a 20 px lift.
+- **Text rules:**
+  - Never end a chunk with "." or ",".
+  - "?" is fine.
+  - Keep decimal commas ("1,5").
+  - Captions show digits ("5 senti", "±1–1,5 meter") while the VO says the words.
+
+## 3. caritukang.co badge: `BrandTag` in `QuickCaptions.tsx`
+
+- **Position:** always on, at y = CAPTION_Y + 78, centred.
+- **Look:** a dark `#141414` pill with yellow `#FFD23F` text and a 3 px yellow border, radius 40. It has a house SVG icon, the text "caritukang.co", 32 px, weight 800.
+- **Pulse:** `pulse` scales it up to +18% (one sine bump) during `BRAND_PULSE`, the real-time window while the VO says "caritukang titik ko".
+
+## 4. Topic header: `TopicHeader` in `BrandKit.tsx`
+
+- **Position:** top 205, centred. It springs in at 0.1 s.
+- **Look:**
+  - A cream card `#FFFDF7` with a 4 px ink border (`#1E1E1E`), radius 16, and a 5 px hard shadow.
+  - Inside the card: a yellow tag (26 px, weight 900) and the title (40 px, weight 900).
+  - Under the card: the subtitle, white, 30 px, weight 800, with a 7 px ink stroke.
+- ✎ **Content:** `tag` is the category (e.g. PONDASI). `title` is the topic (e.g. CAKAR AYAM). `subtitle` is the promise (e.g. "4 hal biar rumah nggak miring"). Keep each one short and in caps where it was in caps.
+- **Hiding:** `hide={SEC.cta}` hides it while the CTA phone is up.
+
+## 5. Voice over (ElevenLabs)
+
+- **Voice:** "Jonathan Wiratama", `voice_id QC3gSHMyKh8m20lGyUNZ`, model `eleven_v4`. Use 2 takes per section (the default).
+- **Files:** one generation per section (hook, m1, s1, m2, …, recap, cta). This lets a single line be redone.
+- **Tags** (put the tag at the start of the line):
+  - `[dramatically]` on the hook;
+  - `[excited]` on SOLUSI #1;
+  - `[warmly]` on the CTA;
+  - no tag anywhere else.
+- **Language:**
+  - Casual Jakarta Indonesian ("nggak", "aja", "bener", "yaa"), and speak to the viewer as "kamu".
+  - Write numbers as words ("satu sampai satu setengah meter", "lima senti").
+  - Write the domain as "caritukang titik ko" so it is read the Indonesian way. Writing "co" gives an English reading, which was rejected.
+- **Processing:** loudnorm `I=-15:TP=-1.5:LRA=11` at 44.1 kHz in mp3 at 192k (`scripts/audio.sh vo`).
+- **Speed:** lay out the edit at natural VO pace (the Full cut). The deliverable is the **Fast cut**:
+  - `FAST_TARGET = 63` s and `FAST_SPEED = REAL_TOTAL / 63`.
+  - Everything is played at that speed. The VO is pre-tempo'd with `atempo` (pitch kept) into `public/<slug>/vo-fast/`.
+  - SFX keep their own speed; only their cue times scale.
+  - Aim for about 55–57 s of natural VO so that the speed-up stays near 1.1–1.15×.
+
+## 6. caritukang.co outro (locked)
+
+- **VO** (`[warmly]`): "Butuh tukang yang ngerti cara yang bener? Cari aja di caritukang titik ko. Cek review-nya dulu sebelum memesan yaa."
+- **Captions**, in order:
+  1. Butuh tukang
+  2. yang ngerti
+  3. cara yang bener?
+  4. Cari aja di
+  5. **caritukang.co** (yellow pill)
+  6. Cek review-nya dulu
+  7. sebelum memesan yaa
+
+  `end` falls just before the `back` section.
+- **Visual:** `CtaPhone` from `BrandKit.tsx`.
+  - The phone slides up over a dimmed scene and plays `public/caritukang-screen.mp4`, a 6.3 s clip (raw 0–12.6 s at 2×, status bar cropped).
+  - The clip is stretched over the CTA (`screenAt`/`screenLen` on the real clock).
+  - The header is hidden. The brand tag pulses on the domain.
+- **SFX:** `swoosh` when the phone enters, `pop` on the domain, and a soft `swoosh` when the camera heads back.
+- **Then** the `back` section: the camera returns to shot 1 (the loop).
+- **Claims:** the only features ever claimed are finding a tukang online and checking or leaving reviews (positive or negative).
+- **Privacy:** never use the raw recording past 12.6 s, because it shows Google account names and emails.
+
+## Default structure (the usual shape; it may change with the topic)
+
+```
+hook (problem shown first)
+→ MASALAH #1 → SOLUSI #1 (rewind)
+→ MASALAH #2 → SOLUSI #2
+→ …
+→ rangkuman (RecapCards, one ✓ per solusi, ding SFX each)
+→ CTA
+→ back
+```
+
+`Disclaimer` sits at y 1540 while typical sizes are on screen ("Ukuran tipikal … · ikuti gambar struktur & saran ahli").
+
+## Rejected (don't bring these back)
+
+- Tilt-Shift Miniature (E) and 3D Construction Explainer (F) looks.
+- Big captions, off-centre captions, trailing punctuation.
+- MASALAH/SOLUSI corner chips.
+- 3D load arrows.
+- A U-shaped cakar ayam mat. It must be a full square double mat with stek and sengkang.
+- Pouring before checking verticality.
+- An English-sounding "dot co" or "co".
+- Videos around 100 s (too long).
