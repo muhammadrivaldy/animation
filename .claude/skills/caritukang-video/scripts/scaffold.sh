@@ -5,10 +5,10 @@
 #     slug  kebab-case folder + public/ audio namespace, e.g. pondasi-batu-kali
 #     Name  PascalCase component/composition prefix, e.g. BatuKali  → BatuKaliVideo, BatuKaliFast, BatuKaliFull
 #
-# Result (nothing outside <root>/<slug>/ and <root>/public/<slug>/ is touched):
-#   <slug>/index.ts  Root.tsx  <Name>Video.tsx  story.ts  timing.ts  Footing.tsx  script.md
+# Result (nothing outside <root>/<slug>/ is touched, apart from adding <slug> to tsconfig include):
+#   <slug>/index.ts  Root.tsx  <Name>Video.tsx  story.ts  timing.ts  Footing.tsx  script.md  vo.ts
 #   <slug>/kit/      locked kit (copied from templates/kit — do not edit per video)
-#   public/<slug>/vo  public/<slug>/vo-fast   (per-video VO; sfx/ + caritukang-screen.mp4 stay shared)
+#   <slug>/vo  <slug>/vo-fast   per-video VO, bundled via vo.ts (public/sfx + public/caritukang-screen.mp4 stay shared)
 #
 # The files start as a copy of examples/cakar-ayam (a working, rendered video), so the locked look,
 # captions, BrandTag, TopicHeader, recap and CTA come along. Replace story/timing/scenes per the plan.
@@ -20,14 +20,14 @@ DEST="$ROOT/$SLUG"
 [[ -e "$DEST" ]] && { echo "exists: $DEST" >&2; exit 1; }
 [[ -d "$ROOT/public/sfx" && -f "$ROOT/public/caritukang-screen.mp4" ]] || echo "warn: shared public/sfx or public/caritukang-screen.mp4 missing in $ROOT" >&2
 
-mkdir -p "$DEST" "$ROOT/public/$SLUG/vo" "$ROOT/public/$SLUG/vo-fast"
+mkdir -p "$DEST/vo" "$DEST/vo-fast"
 cp -r "$SK/templates/kit" "$DEST/kit"
 EX="$SK/examples/cakar-ayam"
 for f in index.ts Root.tsx story.ts timing.ts Footing.tsx; do cp "$EX/$f" "$DEST/$f"; done
 cp "$EX/CakarAyamVideo.tsx" "$DEST/${NAME}Video.tsx"
-sed -i "s/CakarAyamVideo/${NAME}Video/g; s/CakarAyamFast/${NAME}Fast/g; s/CakarAyamFull/${NAME}Full/g; s#cakar-ayam/index.ts#${SLUG}/index.ts#g; s#out/cakar-ayam-fast-63s.mp4#out/${SLUG}-fast.mp4#g; s#public/cakar-ayam/#public/${SLUG}/#g" "$DEST/Root.tsx" "$DEST/${NAME}Video.tsx"
-sed -i "s/export const SLUG = 'cakar-ayam';/export const SLUG = '${SLUG}';/" "$DEST/timing.ts"
-sed -i "s#public/cakar-ayam/#public/${SLUG}/#g" "$DEST/timing.ts"
+sed -i "s/CakarAyamVideo/${NAME}Video/g; s/CakarAyamFast/${NAME}Fast/g; s/CakarAyamFull/${NAME}Full/g; s#cakar-ayam/index.ts#${SLUG}/index.ts#g; s#out/cakar-ayam-fast-63s.mp4#out/${SLUG}-fast.mp4#g" "$DEST/Root.tsx" "$DEST/${NAME}Video.tsx"
+# empty VO index until the first VO lands in vo/; rerun `audio.sh index <slug>` after every VO change
+"$SK/scripts/audio.sh" index "$DEST" >/dev/null
 cat > "$DEST/script.md" <<EOF
 # ${NAME} — plan & script
 

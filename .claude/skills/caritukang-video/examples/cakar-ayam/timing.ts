@@ -5,13 +5,10 @@
  * a bit longer than the story slot it narrates, so the composition maps real time → story time with a
  * piecewise-linear warp whose anchors pin story events to the spoken word (jolt on "miring", cage
  * drop on "decking", pour on "dicor", …). Captions and SFX live on the real clock, timed from the
- * Scribe word timestamps of the chosen takes (public/cakar-ayam/vo/*.mp3).
+ * Scribe word timestamps of the chosen takes (./vo/*.mp3).
  */
 import {type Chunk} from './kit/QuickCaptions';
 import {FPS} from './story';
-
-/** Per-video audio lives in public/<SLUG>/vo and public/<SLUG>/vo-fast; sfx/ and caritukang-screen.mp4 are shared. */
-export const SLUG = 'cakar-ayam';
 
 /** [real seconds, story seconds] — strictly increasing in both. */
 const WARP: [number, number][] = [

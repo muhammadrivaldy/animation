@@ -16,7 +16,7 @@ A repeatable pipeline. This skill folder is self-contained:
 | `references/` | Locked specs, planning templates, production steps. |
 
 **Repo layout: one video per root folder.** Each video lives in `<repo root>/<slug>/` with its own `index.ts`, `Root.tsx`, scenes, `script.md` and a copy of `kit/`. Only `public/` is shared:
-`public/sfx/` (SFX library) and `public/caritukang-screen.mp4` serve every video, and per-video VO goes in `public/<slug>/vo` and `vo-fast`.
+`public/sfx/` (SFX library) and `public/caritukang-screen.mp4` serve every video. A video's own VO lives inside its folder (`<slug>/vo`, `<slug>/vo-fast`) and is bundled through the generated `<slug>/vo.ts`.
 Render with `npx remotion render <slug>/index.ts <Name>Fast …` from the repo root.
 
 Talk to the user in casual Indonesian ("gue/lu"). The narration speaks to the viewer as "kamu".
@@ -70,7 +70,7 @@ When all four are approved, scaffold the folder (Phase B step 1) and save the pl
 Follow **`references/production.md`** step by step. In short:
 
 1. **Scaffold the topic folder.**
-   - Run `scripts/scaffold.sh <slug> <Name>`. It creates `<root>/<slug>/` (a working copy of the cakar ayam example, renamed, plus `kit/`) and `public/<slug>/vo{,-fast}/`.
+   - Run `scripts/scaffold.sh <slug> <Name>`. It creates `<root>/<slug>/` (a working copy of the cakar ayam example, renamed, plus `kit/`) with empty `vo/` and `vo-fast/` and an empty `vo.ts`.
    - Then rewrite `story.ts`, `timing.ts`, `<Name>Video.tsx` and replace `Footing.tsx` with the topic's own scene files. Import the kit only through `./kit/…`; never edit `kit/` per video.
    - `Root.tsx` already registers `<Name>Fast` and `<Name>Full`.
 2. **Build and check the scenes.** Build the scenes on the story clock. Check them with still contact sheets before any audio.
@@ -86,7 +86,7 @@ Follow **`references/production.md`** step by step. In short:
    - Captions built from the word starts.
    - SFX cues and the brand pulse.
 6. **Render both cuts.**
-   - Render `<Name>Full`, then build `public/<slug>/vo-fast/` with `audio.sh fast` and render `<Name>Fast`.
+   - Render `<Name>Full`, then build `<slug>/vo-fast/` with `audio.sh fast`, rerun `audio.sh index <slug>` and render `<Name>Fast`.
    - Verify duration, loudness (about −15 LUFS) and frames.
    - Send the fast cut.
 

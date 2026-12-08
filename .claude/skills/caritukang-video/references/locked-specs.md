@@ -99,7 +99,7 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 - **Processing:** loudnorm `I=-15:TP=-1.5:LRA=11` at 44.1 kHz in mp3 at 192k (`scripts/audio.sh vo`).
 - **Speed:** lay out the edit at natural VO pace (the Full cut). The deliverable is the **Fast cut**:
   - `FAST_TARGET = 63` s and `FAST_SPEED = REAL_TOTAL / 63`.
-  - Everything is played at that speed. The VO is pre-tempo'd with `atempo` (pitch kept) into `public/<slug>/vo-fast/`.
+  - Everything is played at that speed. The VO is pre-tempo'd with `atempo` (pitch kept) into `<slug>/vo-fast/`.
   - SFX keep their own speed; only their cue times scale.
 - **Pace (locked to the cakar ayam video):**
 
