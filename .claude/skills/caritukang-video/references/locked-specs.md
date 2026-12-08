@@ -101,7 +101,18 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
   - `FAST_TARGET = 63` s and `FAST_SPEED = REAL_TOTAL / 63`.
   - Everything is played at that speed. The VO is pre-tempo'd with `atempo` (pitch kept) into `public/<slug>/vo-fast/`.
   - SFX keep their own speed; only their cue times scale.
-  - Aim for about 55–57 s of natural VO so that the speed-up stays near 1.1–1.15×.
+- **Pace (locked to the cakar ayam video):**
+
+  | | Cakar ayam (reference) | Target for new topics |
+  |---|---|---|
+  | VO words (numbers as words, "titik ko" = 2) | 130 | 125–130 |
+  | Natural VO, sum of the 11 files | 62.0 s | 60–62 s |
+  | Natural edit `REAL_TOTAL` (VO + gaps + 2 s loop back) | 71.6 s | 70–72 s |
+  | `FAST_SPEED` | 1.1365× | ≈ 1.13–1.15× |
+  | Fast cut | 63.0 s | 63 s |
+
+  - Speech in the fast cut is about 2.4 words/s.
+  - If `REAL_TOTAL` lands outside 70–72 s, fix the script length (or the gaps). Never move `FAST_TARGET`: a shorter script would give a slower-feeling cut, a longer one a rushed VO.
 
 ## 6. caritukang.co outro (locked)
 

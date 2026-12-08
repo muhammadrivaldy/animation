@@ -33,7 +33,7 @@ Exact values and code live in **`references/locked-specs.md`**. Read it before w
    - Voice and model: ElevenLabs "Jonathan Wiratama" (`QC3gSHMyKh8m20lGyUNZ`), `eleven_v4`.
    - Fixed tags: `[dramatically]` on the hook, `[excited]` on the first solusi, `[warmly]` on the CTA.
    - Write numbers as words. Write the domain as **"caritukang titik ko"**.
-   - Speed: build at natural pace, then deliver the **fast cut, about 63 s**. The whole edit, VO included, is sped up uniformly.
+   - Speed: build at natural pace (about 125–130 words, natural edit 70–72 s), then deliver the **fast cut, 63 s at about 1.14×**, the cakar ayam pace. The whole edit, VO included, is sped up uniformly.
 6. **caritukang.co outro.** Locked CTA lines plus the phone showing `public/caritukang-screen.mp4`, then the camera glides back to shot 1. Mention only these features: finding a tukang online and reviews.
 
 Per topic, only the **content** changes: the header text, the script, the scenes and setting, the recap items, and the topic-specific SFX.

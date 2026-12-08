@@ -36,18 +36,18 @@ Use the same columns as the cakar ayam file:
 | # | Waktu | Visual | Caption (per potong) | Narasi (VO) | SFX |
 |---|---|---|---|---|---|
 
-**Section budget.** The final cut is about 63 s. At natural pace the VO runs about 2 words/s.
+**Section budget.** Match the cakar ayam pace (locked-specs §5 "Pace"). At natural pace the VO runs about 2.1 words/s; the final cut is 63 s at a speed-up of about 1.14×.
 
 | Section | VO words | Natural length |
 |---|---|---|
 | Hook (`[dramatically]`, problem first, ends on "…kalau <X>-nya asal") | ≈ 8 | ≈ 4 s |
-| MASALAH | 7–11 | 4–5 s |
-| SOLUSI #1 (`[excited]`, starts "Solusinya: …") | 11–14 | ≈ 6–7 s |
-| Other SOLUSI | 11–14 | ≈ 6–7 s |
-| Rangkuman ("<N> hal kecil, tapi nentuin rumahmu <kuat/aman> atau nggak.") | ≈ 8 | ≈ 4 s |
-| CTA (locked text, see locked-specs §6) | 18 | ≈ 7 s |
+| MASALAH | 8–12 | 4–6 s |
+| SOLUSI #1 (`[excited]`, starts "Solusinya: …") | 12–15 | ≈ 6–7.5 s |
+| Other SOLUSI | 12–15 | ≈ 6–7.5 s |
+| Rangkuman ("<N> hal kecil, tapi nentuin rumahmu <kuat/aman> atau nggak.") | ≈ 9 | ≈ 4 s |
+| CTA (locked text, see locked-specs §6; "titik ko" counts as 2 words) | 19 | ≈ 7 s |
 
-- **Total:** about 115–125 words, which is about 57–62 s natural and about 63 s after the speed-up. With 4 pairs, keep each line short.
+- **Total:** about **125–130 words** (cakar ayam: 130), which gives about 60–62 s of natural VO and a natural edit of about 70–72 s. The 63 s fast cut then plays at about 1.14×. With 4 pairs, keep each line short.
 - **Caption column:** split the VO into 1–3-word chunks separated by ` · `.
   - Bold the key chunk and give its colour: red = masalah, yellow = istilah/angka, green = solusi.
   - No trailing "." or ",".
