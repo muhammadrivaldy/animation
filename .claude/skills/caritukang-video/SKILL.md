@@ -9,15 +9,17 @@ A repeatable pipeline. This skill folder is self-contained:
 
 | Path (inside this skill) | What |
 |---|---|
-| `templates/kit/` | The locked kit: captions, BrandTag, TopicHeader, recap, CTA phone, stage/camera helpers, neighbourhood, house, soil, materials (`lib/`). Copied into every video, never edited per video. |
-| `examples/cakar-ayam/` | The finished reference video **Pondasi Cakar Ayam**: `script.md` (approved plan), `caption.md` (Instagram caption) + all its code. Render `out/cakar-ayam.mp4` (4 pairs, 62.8 s at 1.14×). |
+| `templates/kit/` | The locked kit: captions, BrandTag, TopicHeader, recap, CTA phone, Poster thumbnail (`Thumbnail.tsx`), stage/camera helpers, neighbourhood, house, soil, materials (`lib/`). Copied into every video, never edited per video. |
+| `examples/cakar-ayam/` | The finished reference video **Pondasi Cakar Ayam**: `script.md` (approved plan), `caption.md` (Instagram caption), `Thumbnail.tsx` (cover) + all its code. Render `out/cakar-ayam.mp4` (4 pairs, 62.8 s at 1.14×). |
 | `scripts/scaffold.sh` | Creates a new video folder at the repo root from the kit + example. |
 | `scripts/audio.sh`, `scripts/sheet.sh` | VO/SFX processing, still contact sheets. |
 | `references/` | Locked specs, planning templates, production steps. |
 
-**Repo layout: one video per root folder.** Each video lives in `<repo root>/<slug>/` with its own `index.ts`, `Root.tsx`, scenes, `script.md`, `caption.md` and a copy of `kit/`. Only `public/` is shared:
+**Repo layout: one video per root folder.** Each video lives in `<repo root>/<slug>/` with its own `index.ts`, `Root.tsx`, scenes, `Thumbnail.tsx`, `script.md`, `caption.md` and a copy of `kit/`. Only `public/` is shared:
 `public/sfx/` (SFX library) and `public/caritukang-screen.mp4` serve every video. A video's own VO lives inside its folder (`<slug>/vo`, already at the 1.14× pace) and is bundled through the generated `<slug>/vo.ts`.
 Render with `npx remotion render <slug>/index.ts <Name> out/<slug>.mp4 …` from the repo root. Each video has **one** composition and one output; never build a second "full"/"fast" version.
+
+**Deliverables in `out/` (gitignored), three per video:** `out/<slug>.mp4` (the video), `out/<slug>-thumbnail.png` (the cover) and `out/<slug>-caption.txt` (the caption, plain text ready to paste). The caption's tracked source is `<slug>/caption.md`.
 
 Talk to the user in casual Indonesian ("gue/lu"). The narration speaks to the viewer as "kamu".
 
@@ -35,9 +37,10 @@ Exact values and code live in **`references/locked-specs.md`**. Read it before w
    - Write numbers as words. Write the domain as **"caritukang titik ko"**.
    - **Pace is locked at 1.14×, length is not.** Time everything from the VO takes, then the one composition plays the whole edit, VO included, at 1.14× (`PACE`), with `vo/` pre-tempo'd by the same factor so picture and VO always match. The video's length follows the content.
 6. **caritukang.co outro.** Locked CTA lines plus the phone showing `public/caritukang-screen.mp4`, then the camera glides back to shot 1. Mention only these features: finding a tukang online and reviews.
-7. **Instagram caption.** Every video ships with `<slug>/caption.md`: a hook line, a short summary with the count of masalah (no list, no numbers), "Tonton sampai habis", the fixed caritukang.co line, and about 6 hashtags ending in `#caritukang`.
+7. **Instagram caption.** Every video ships with a caption (`<slug>/caption.md`, copied to `out/<slug>-caption.txt`): a hook line, a short summary with the count of masalah (no list, no numbers), "Tonton sampai habis", the fixed caritukang.co line, and about 6 hashtags ending in `#caritukang`.
+8. **Thumbnail.** Every video ships with `out/<slug>-thumbnail.png`, the locked **Poster** style (`kit/Thumbnail.tsx`): the video's own 3D scene frozen at the hook's worst moment, the house in the upper half, and the hook as a big Anton title at the bottom left (small white line, huge yellow key word, white line + red label).
 
-Per topic, only the **content** changes: the header text, the script, the scenes and setting, the recap items, the topic-specific SFX, and the caption text.
+Per topic, only the **content** changes: the header text, the script, the scenes and setting, the recap items, the topic-specific SFX, the caption text, and the thumbnail's title words and frozen frame.
 
 ## Phase A: planning (discussion, text only, no code)
 
@@ -90,7 +93,10 @@ Follow **`references/production.md`** step by step. In short:
    - Render `<Name>` to `out/<slug>.mp4` (one render, one deliverable).
    - Verify duration, loudness (about −15 LUFS) and frames.
    - Send `out/<slug>.mp4`.
-7. **Write the Instagram caption.** Write `<slug>/caption.md` in the locked format (`references/locked-specs.md` §7) and show it in chat too. A video is not finished without it.
+7. **Write the Instagram caption.** Write `<slug>/caption.md` in the locked format (`references/locked-specs.md` §7), copy the text to `out/<slug>-caption.txt`, and show it in chat too.
+8. **Render the thumbnail.** Fill in `<slug>/Thumbnail.tsx` (frozen story time, camera pose, title words; `references/locked-specs.md` §8), render it to `out/<slug>-thumbnail.png`, check it, and send it.
+
+A video is not finished until all three are in `out/`: the mp4, the thumbnail and the caption.
 
 ## Rules that bite
 

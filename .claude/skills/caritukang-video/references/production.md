@@ -195,4 +195,29 @@ npx remotion render <scratch>/bundle <Name> out/<slug>.mp4 --codec=h264 --crf=18
 
 Every video gets one. Write `<slug>/caption.md` in the locked format (`locked-specs.md` §7): a hook line, a 1–2 sentence summary with the count of masalah, a "Tonton sampai habis" prompt, the fixed caritukang.co line, and about 6 hashtags ending in `#caritukang`.
 - Take the hook and the count from the approved `script.md`. Don't list the masalah or solusi, and don't put numbers in it.
+- Copy the plain text to `out/<slug>-caption.txt`:
+
+  ```bash
+  awk '/^```$/{f=!f; next} f' <slug>/caption.md > out/<slug>-caption.txt
+  ```
+
 - Show the caption to the user in chat as well, so they can paste it.
+
+## B8 · Thumbnail
+
+Every video gets one, in the locked Poster style (`locked-specs.md` §8).
+1. In `<Name>Video.tsx`, keep `Scene` exported with its `pose` override (the scaffold's copy already has it).
+2. In `<slug>/Thumbnail.tsx`, set:
+   - `T`, the story time of the hook's worst moment;
+   - `POSE`, a camera that puts the subject in the upper ~55% and shows the problem clearly;
+   - the four title strings, `top` / `big` / `bottom` / `pill`, split from the hook.
+3. Find the pose with test stills in the scratchpad. `Thumbnail` takes optional `t`/`pose` props, so pass `--props='{"t":…,"pose":{"p":[…],"tg":[…],"fov":40}}'` to the still command. Try 2–3 poses, tile them with `ffmpeg … hstack`, and lock the chosen one as `T`/`POSE` in `Thumbnail.tsx`.
+4. Render the final still:
+
+   ```bash
+   npx remotion still <slug>/index.ts <Name>Thumbnail out/<slug>-thumbnail.png
+   ```
+
+5. Check it at feed size, then send it with `SendUserFile`.
+
+Done means `out/` holds `<slug>.mp4`, `<slug>-thumbnail.png` and `<slug>-caption.txt`.

@@ -169,9 +169,11 @@ const camKeys = (t: number) => {
 	return CAM[s];
 };
 
-const Camera: React.FC<{t: number}> = ({t}) => {
+export type CamPose = {p: V3; tg: V3; fov: number};
+
+const Camera: React.FC<{t: number; pose?: CamPose}> = ({t, pose}) => {
 	const ref = useRef<THREE.PerspectiveCamera>(null);
-	const s = sample(camKeys(t), t);
+	const s = pose ?? sample(camKeys(t), t);
 	const amp =
 		(t >= EV.burst && t < SEC.hook[1] ? 0.14 * Math.exp(-(t - EV.burst) / 0.35) : 0) +
 		(t >= EV.spark[0] && t < EV.spark[1] ? 0.012 : 0) +
@@ -213,7 +215,8 @@ const roadRaise = (t: number, s: Sec): {h: number; h1: number} => {
 	return {h: 0.15, h1: 0.15};
 };
 
-const Scene: React.FC<{t: number}> = ({t}) => {
+/** The whole 3D world at story time t. `pose` overrides the section camera (used by the thumbnail). */
+export const Scene: React.FC<{t: number; pose?: CamPose}> = ({t, pose}) => {
 	const m = useMemo(() => M(), []);
 	const pm = usePartMats();
 	const fx = useFx();
@@ -226,7 +229,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
 	const oldHouse = s === 'hook' || s === 'back';
 	const fixed = !oldHouse && AFTER(s, 'm4'); // finished house, fixes accumulate
 	const fl = FL + lift;
-	const target = camTarget(t);
+	const target = pose?.tg ?? camTarget(t);
 
 	// ---- resapan (S4 onward; hidden while the pipe is drawn on the same cut, M6/S6) ----
 	const pipeScene = s === 'm6' || s === 's6';
@@ -327,7 +330,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
 	return (
 		<>
 			<fog attach="fog" args={[FOG, 50, 330]} />
-			<Camera t={t} />
+			<Camera t={t} pose={pose} />
 			<ambientLight intensity={1.15} />
 			<hemisphereLight intensity={0.45} color="#E4EEF2" groundColor="#CDB894" />
 			<directionalLight

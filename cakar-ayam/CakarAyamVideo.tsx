@@ -108,9 +108,11 @@ const camKeys = (t: number) => {
 	return CAM[s];
 };
 
-const Camera: React.FC<{t: number}> = ({t}) => {
+export type CamPose = {p: V3; tg: V3; fov: number};
+
+const Camera: React.FC<{t: number; pose?: CamPose}> = ({t, pose}) => {
 	const ref = useRef<THREE.PerspectiveCamera>(null);
-	const s = sample(camKeys(t), t);
+	const s = pose ? {p: pose.p, tg: pose.tg, fov: pose.fov} : sample(camKeys(t), t);
 	const amp =
 		(t >= JOLT && t < SEC.hook[1] ? 0.16 * Math.exp(-(t - JOLT) / 0.32) : 0) +
 		(t > CREEP[0] && t < CREEP[1] ? 0.012 : 0) +
@@ -132,7 +134,8 @@ const Camera: React.FC<{t: number}> = ({t}) => {
 
 const REWIND = [SEC.s1[0], SEC.s1[0] + 0.7] as const;
 
-const Scene: React.FC<{t: number}> = ({t}) => {
+/** The whole 3D world at story time t. `pose` overrides the section camera (used by the thumbnail). */
+export const Scene: React.FC<{t: number; pose?: CamPose}> = ({t, pose}) => {
 	const m = useMemo(() => M(), []);
 	const sec = secAt(t);
 	const site = t >= SEC.m2[0] && t < SEC.recap[0];
@@ -158,7 +161,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
 	return (
 		<>
 			<fog attach="fog" args={[FOG, 50, 330]} />
-			<Camera t={t} />
+			<Camera t={t} pose={pose} />
 			<ambientLight intensity={1.15} />
 			<hemisphereLight intensity={0.45} color="#E4EEF2" groundColor="#CDB894" />
 			<directionalLight

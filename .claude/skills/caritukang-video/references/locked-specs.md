@@ -136,9 +136,13 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 - **Claims:** the only features ever claimed are finding a tukang online and checking or leaving reviews (positive or negative).
 - **Privacy:** never use the raw recording past 12.6 s, because it shows Google account names and emails.
 
-## 7. Instagram caption: `<slug>/caption.md` (locked format, user 2026-12-09)
+## 7. Instagram caption: `<slug>/caption.md` → `out/<slug>-caption.txt` (locked format, user 2026-12-09)
 
-Every video ships with an Instagram caption in `<slug>/caption.md`: a `# Instagram caption — <topic>` heading, then the caption in one fenced block, ready to paste.
+Every video ships with an Instagram caption. The tracked source is `<slug>/caption.md`: a `# Instagram caption — <topic>` heading, then the caption in one fenced block. The deliverable is `out/<slug>-caption.txt`, the same text without the heading or fence, ready to paste:
+
+```bash
+awk '/^```$/{f=!f; next} f' <slug>/caption.md > out/<slug>-caption.txt
+```
 
 A short summary, **not** a list. Five blocks, in this order, separated by blank lines:
 
@@ -163,6 +167,26 @@ Butuh tukang yang ngerti caranya? Cari di caritukang.co
 
 #pondasi #cakarayam #bangunrumah #renovasirumah #tipsrumah #caritukang
 ```
+
+## 8. Thumbnail: `ThumbnailPoster` in `kit/Thumbnail.tsx` → `out/<slug>-thumbnail.png` (locked "Poster" style, user 2026-12-09)
+
+Every video ships with a 1080×1920 cover, rendered as the `<Name>Thumbnail` still from `<slug>/Thumbnail.tsx`:
+
+```bash
+npx remotion still <slug>/index.ts <Name>Thumbnail out/<slug>-thumbnail.png
+```
+
+- **Background:** the video's own `Scene` (exported from `<Name>Video.tsx` with an optional `pose` camera override), frozen at the hook's worst moment, e.g. the peak tilt and cracks. The pose puts the subject in the upper ~55% of the frame and shows the problem clearly. For cakar ayam: head-on, so the sinking right side reads (`t` 9.6, `p` [1.5, 2.4, 17], `tg` [0.3, 0.2, −3], fov 40).
+- **Title:** the hook, uppercase, in **Anton** (`@remotion/google-fonts`; fetched at render, so it needs internet). It sits bottom-left (x 70, top 1130, 940 px column) on a dark bottom gradient, in four parts:
+  - `top`: small white line, up to 120 px ("RUMAH BISA");
+  - `big`: the problem's key word, huge yellow `#FFD23F`, up to 300 px ("MIRING");
+  - `bottom` + `pill`: white line plus a red `#FF3B30` label tilted −3° ("KALAU PONDASINYA" [ASAL]).
+
+  Each line is measured with `@remotion/layout-utils` once Anton has loaded, then shrinks to fit the column; lines never wrap. Keep `big` to one short word (about 8 letters at most), because a long key word gets small. For banjir rumah the split was: `top` "Bukan hujannya yang salah", `big` "Rumahnya", `bottom` "yang", `pill` "nggak siap".
+- **Brand:** the `BrandTag` under the title, at y 1700.
+- **Crop:** the title stays inside the 3:4 grid crop (y 240–1680).
+- Per video, only the frozen time, the pose and the four title strings change. Never restyle the kit component.
+- Check the render at small size, as it shows in the feed, before sending.
 
 ## Default structure (the usual shape; it may change with the topic; any number of pairs)
 
@@ -190,3 +214,4 @@ _Length is no longer a rejection rule (user, 2026-12-08). An early ~100 s draft 
 - Pouring before checking verticality.
 - An English-sounding "dot co" or "co".
 - Instagram captions that list every masalah and solusi with numbers, or a ❌ list of the problems. Keep the caption a short summary that sends people to the video.
+- Thumbnail title centred near the top in Ubuntu Sans with red pills (the first draft). Also not picked: a title that leans with the house (Archivo Black), and a yellow top panel (Bebas Neue).

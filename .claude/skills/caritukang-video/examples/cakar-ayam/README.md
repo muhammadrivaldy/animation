@@ -6,6 +6,7 @@ The video that defined every locked item. It is shown here as a per-video folder
 | File | Role |
 |---|---|
 | `script.md` | Approved plan: A1 topic, A2 VO script, A3 section visuals, A4 setting, plus VO/SFX/timing notes |
+| `Thumbnail.tsx` | Cover: the locked `ThumbnailPoster` (kit) over `Scene` frozen at t 9.6 with a head-on pose; still `CakarAyamThumbnail` → `out/cakar-ayam-thumbnail.png` |
 | `caption.md` | Instagram caption in the locked format (locked-specs §7): hook, short summary, watch prompt, caritukang.co line, hashtags |
 | `story.ts` | Story clock: `SEC` windows (hook, m1…s4, recap, cta) and `EV` beats, 0–60.5 s |
 | `timing.ts` | Real clock: the `WARP` real→story map, `VO` starts, `SFX` cues, `CAPTIONS` (Scribe word times, in VO-take seconds), `PACE` (1.14×) |
@@ -19,4 +20,4 @@ Audio:
 - `vo/01-hook.mp3 … 11-cta.mp3` (already tempo'd to 1.14×) sit **inside the video folder**, because they belong to this video only. In the real repo they are at `cakar-ayam/vo/`, and the skill copy leaves them out.
 - `public/sfx/*.mp3` and `public/caritukang-screen.mp4` are shared by every video and loaded with `staticFile()`.
 
-Render: `out/cakar-ayam.mp4` (`CakarAyam`, 62.8 s at 1.14×).
+Deliverables in `out/`: `cakar-ayam.mp4` (`CakarAyam`, 62.8 s at 1.14×), `cakar-ayam-thumbnail.png` (`CakarAyamThumbnail`), `cakar-ayam-caption.txt`.
