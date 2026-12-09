@@ -136,6 +136,34 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 - **Claims:** the only features ever claimed are finding a tukang online and checking or leaving reviews (positive or negative).
 - **Privacy:** never use the raw recording past 12.6 s, because it shows Google account names and emails.
 
+## 7. Instagram caption: `<slug>/caption.md` (locked format, user 2026-12-09)
+
+Every video ships with an Instagram caption in `<slug>/caption.md`: a `# Instagram caption — <topic>` heading, then the caption in one fenced block, ready to paste.
+
+A short summary, **not** a list. Five blocks, in this order, separated by blank lines:
+
+1. **Hook line:** the video's hook, rewritten as one sentence, plus one emoji.
+2. **Summary:** 1–2 sentences on the problem in broad terms, ending with the count, e.g. "Di video ini ada 4 kesalahan yang paling sering terjadi, plus cara benernya." Don't name the individual masalah or solusi, and give no numbers or sizes.
+3. **Watch prompt:** "Tonton sampai habis …" with a short reason tied to the topic, plus 👆.
+4. **CTA:** "Butuh tukang yang ngerti caranya? Cari di caritukang.co" (always this line).
+5. **Hashtags:** about 6. Use 2–3 for the topic, then `#bangunrumah #renovasirumah`, and always end with `#caritukang`.
+
+Casual Indonesian, addressing the viewer as "kamu". Use at most 3 emoji in total.
+
+Example (cakar ayam):
+
+```
+Rumah bisa miring kalau pondasinya asal 😱
+
+Masalahnya sering datang dari hal kecil pas bikin pondasi, dari galian sampai pengecoran. Di video ini ada 4 kesalahan yang paling sering terjadi, plus cara benernya.
+
+Tonton sampai habis biar rumahmu nggak kena 👆
+
+Butuh tukang yang ngerti caranya? Cari di caritukang.co
+
+#pondasi #cakarayam #bangunrumah #renovasirumah #tipsrumah #caritukang
+```
+
 ## Default structure (the usual shape; it may change with the topic; any number of pairs)
 
 ```
@@ -161,3 +189,4 @@ _Length is no longer a rejection rule (user, 2026-12-08). An early ~100 s draft 
 - A U-shaped cakar ayam mat. It must be a full square double mat with stek and sengkang.
 - Pouring before checking verticality.
 - An English-sounding "dot co" or "co".
+- Instagram captions that list every masalah and solusi with numbers, or a ❌ list of the problems. Keep the caption a short summary that sends people to the video.

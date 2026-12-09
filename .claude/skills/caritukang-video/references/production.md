@@ -190,3 +190,9 @@ npx remotion render <scratch>/bundle <Name> out/<slug>.mp4 --codec=h264 --crf=18
 - Send `out/<slug>.mp4` with `SendUserFile`.
 - Tell the user what could not be verified. I can't listen to audio, so take choice and SFX levels need their ear.
 - Update `<slug>/script.md`'s "Aset" section with the VO, SFX and timing notes.
+
+## B7 · Instagram caption
+
+Every video gets one. Write `<slug>/caption.md` in the locked format (`locked-specs.md` §7): a hook line, a 1–2 sentence summary with the count of masalah, a "Tonton sampai habis" prompt, the fixed caritukang.co line, and about 6 hashtags ending in `#caritukang`.
+- Take the hook and the count from the approved `script.md`. Don't list the masalah or solusi, and don't put numbers in it.
+- Show the caption to the user in chat as well, so they can paste it.

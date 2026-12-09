@@ -10,12 +10,12 @@ A repeatable pipeline. This skill folder is self-contained:
 | Path (inside this skill) | What |
 |---|---|
 | `templates/kit/` | The locked kit: captions, BrandTag, TopicHeader, recap, CTA phone, stage/camera helpers, neighbourhood, house, soil, materials (`lib/`). Copied into every video, never edited per video. |
-| `examples/cakar-ayam/` | The finished reference video **Pondasi Cakar Ayam**: `script.md` (approved plan) + all its code. Render `out/cakar-ayam.mp4` (4 pairs, 62.8 s at 1.14×). |
+| `examples/cakar-ayam/` | The finished reference video **Pondasi Cakar Ayam**: `script.md` (approved plan), `caption.md` (Instagram caption) + all its code. Render `out/cakar-ayam.mp4` (4 pairs, 62.8 s at 1.14×). |
 | `scripts/scaffold.sh` | Creates a new video folder at the repo root from the kit + example. |
 | `scripts/audio.sh`, `scripts/sheet.sh` | VO/SFX processing, still contact sheets. |
 | `references/` | Locked specs, planning templates, production steps. |
 
-**Repo layout: one video per root folder.** Each video lives in `<repo root>/<slug>/` with its own `index.ts`, `Root.tsx`, scenes, `script.md` and a copy of `kit/`. Only `public/` is shared:
+**Repo layout: one video per root folder.** Each video lives in `<repo root>/<slug>/` with its own `index.ts`, `Root.tsx`, scenes, `script.md`, `caption.md` and a copy of `kit/`. Only `public/` is shared:
 `public/sfx/` (SFX library) and `public/caritukang-screen.mp4` serve every video. A video's own VO lives inside its folder (`<slug>/vo`, already at the 1.14× pace) and is bundled through the generated `<slug>/vo.ts`.
 Render with `npx remotion render <slug>/index.ts <Name> out/<slug>.mp4 …` from the repo root. Each video has **one** composition and one output; never build a second "full"/"fast" version.
 
@@ -35,8 +35,9 @@ Exact values and code live in **`references/locked-specs.md`**. Read it before w
    - Write numbers as words. Write the domain as **"caritukang titik ko"**.
    - **Pace is locked at 1.14×, length is not.** Time everything from the VO takes, then the one composition plays the whole edit, VO included, at 1.14× (`PACE`), with `vo/` pre-tempo'd by the same factor so picture and VO always match. The video's length follows the content.
 6. **caritukang.co outro.** Locked CTA lines plus the phone showing `public/caritukang-screen.mp4`, then the camera glides back to shot 1. Mention only these features: finding a tukang online and reviews.
+7. **Instagram caption.** Every video ships with `<slug>/caption.md`: a hook line, a short summary with the count of masalah (no list, no numbers), "Tonton sampai habis", the fixed caritukang.co line, and about 6 hashtags ending in `#caritukang`.
 
-Per topic, only the **content** changes: the header text, the script, the scenes and setting, the recap items, and the topic-specific SFX.
+Per topic, only the **content** changes: the header text, the script, the scenes and setting, the recap items, the topic-specific SFX, and the caption text.
 
 ## Phase A: planning (discussion, text only, no code)
 
@@ -89,6 +90,7 @@ Follow **`references/production.md`** step by step. In short:
    - Render `<Name>` to `out/<slug>.mp4` (one render, one deliverable).
    - Verify duration, loudness (about −15 LUFS) and frames.
    - Send `out/<slug>.mp4`.
+7. **Write the Instagram caption.** Write `<slug>/caption.md` in the locked format (`references/locked-specs.md` §7) and show it in chat too. A video is not finished without it.
 
 ## Rules that bite
 

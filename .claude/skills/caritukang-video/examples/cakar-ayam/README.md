@@ -6,6 +6,7 @@ The video that defined every locked item. It is shown here as a per-video folder
 | File | Role |
 |---|---|
 | `script.md` | Approved plan: A1 topic, A2 VO script, A3 section visuals, A4 setting, plus VO/SFX/timing notes |
+| `caption.md` | Instagram caption in the locked format (locked-specs §7): hook, short summary, watch prompt, caritukang.co line, hashtags |
 | `story.ts` | Story clock: `SEC` windows (hook, m1…s4, recap, cta) and `EV` beats, 0–60.5 s |
 | `timing.ts` | Real clock: the `WARP` real→story map, `VO` starts, `SFX` cues, `CAPTIONS` (Scribe word times, in VO-take seconds), `PACE` (1.14×) |
 | `CakarAyamVideo.tsx` | Composition: sky, `ThreeCanvas`, camera `SHOTS` per section, overlays (TopicHeader, RecapCards, CtaPhone, Disclaimer, QuickCaptions, BrandTag), VO and SFX `Sequence`s |

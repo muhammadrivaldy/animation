@@ -6,7 +6,7 @@
 #     Name  PascalCase component/composition name, e.g. BatuKali  → BatuKaliVideo, composition BatuKali
 #
 # Result (nothing outside <root>/<slug>/ is touched, apart from adding <slug> to tsconfig include):
-#   <slug>/index.ts  Root.tsx  <Name>Video.tsx  story.ts  timing.ts  Footing.tsx  script.md  vo.ts
+#   <slug>/index.ts  Root.tsx  <Name>Video.tsx  story.ts  timing.ts  Footing.tsx  script.md  caption.md  vo.ts
 #   <slug>/kit/      locked kit (copied from templates/kit — do not edit per video)
 #   <slug>/vo        per-video VO, already at the 1.14× pace, bundled via vo.ts (public/sfx + public/caritukang-screen.mp4 stay shared)
 #
@@ -32,6 +32,11 @@ cat > "$DEST/script.md" <<EOF
 # ${NAME} — plan & script
 
 <!-- Paste the approved A1–A4 plan here (see the skill's references/planning.md). -->
+EOF
+cat > "$DEST/caption.md" <<EOF
+# Instagram caption — ${NAME}
+
+<!-- Write it after the render, in the locked format (references/locked-specs.md §7). -->
 EOF
 # register the folder in tsconfig "include" so `npm run typecheck` covers it
 python3 - "$ROOT/tsconfig.json" "$SLUG" <<'PY'
