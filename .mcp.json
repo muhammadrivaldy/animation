@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "animation-bank": {
+      "command": "node",
+      "args": [
+        "/home/rival/Project/selfproject/animation-bank/node_modules/tsx/dist/cli.mjs",
+        "/home/rival/Project/selfproject/animation-bank/mcp/index.ts"
+      ]
+    }
+  }
+}

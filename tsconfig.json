@@ -16,6 +16,9 @@
   "include": [
     "cakar-ayam",
     "banjir-rumah",
+    "character",
+    "menara-toa",
+    "atap-baja-ringan",
     "remotion.config.ts"
   ]
 }
