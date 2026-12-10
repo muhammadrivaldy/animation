@@ -71,7 +71,7 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 
 - **Position:** always on, at y = CAPTION_Y + 78, centred.
 - **Look:** a dark `#141414` pill with yellow `#FFD23F` text and a 3 px yellow border, radius 40. It has a house SVG icon, the text "caritukang.co", 32 px, weight 800.
-- **Pulse:** `pulse` scales it up to +18% (one sine bump) during `BRAND_PULSE`, the real-time window while the VO says "caritukang titik ko".
+- **Pulse:** `pulse` scales it up to +18% (one sine bump) during `BRAND_PULSE`, the real-time window while the VO says "caritukang dot ko".
 
 ## 4. Topic header: `TopicHeader` in `BrandKit.tsx`
 
@@ -85,7 +85,7 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 
 ## 5. Voice over (ElevenLabs)
 
-- **Voice:** "Jonathan Wiratama", `voice_id QC3gSHMyKh8m20lGyUNZ`, model `eleven_v4`. Use 2 takes per section (the default).
+- **Voice:** "Jonathan Wiratama", `voice_id QC3gSHMyKh8m20lGyUNZ`, model `eleven_v4`. **One take per line** (`generations_count: 1`, user 2026-12-09); the 1.14× tempo is applied locally by `audio.sh vo`, not by ElevenLabs.
 - **Files:** one generation per section (hook, m1, s1, m2, …, recap, cta). This lets a single line be redone.
 - **Tags** (put the tag at the start of the line):
   - `[dramatically]` on the hook;
@@ -95,7 +95,8 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 - **Language:**
   - Casual Jakarta Indonesian ("nggak", "aja", "bener", "yaa"), and speak to the viewer as "kamu".
   - Write numbers as words ("satu sampai satu setengah meter", "lima senti").
-  - Write the domain as "caritukang titik ko" so it is read the Indonesian way. Writing "co" gives an English reading, which was rejected.
+  - Write the domain as "caritukang dot ko" (user, 2026-12-09: "dot", not "titik"). Write "ko", not "co": "co" gave an English reading, which was rejected.
+  - Write acronyms that are said as a word in lowercase (e.g. "toa", not "TOA"): in capitals the voice spells them letter by letter, which the user rejected (menara-toa, 2026-12-09). Captions may still show the capitals.
 - **Processing:** loudnorm `I=-15:TP=-1.5:LRA=11` at 44.1 kHz in mp3 at 192k (`scripts/audio.sh vo`).
 - **Pace (locked, user 2026-12-08): `PACE = 1.14` for every video, picture and VO alike. One version only** (no natural-pace "Full" cut, no second VO folder):
   - Timing is written in VO-take seconds; the composition plays the whole edit at 1.14×, and `<slug>/vo/` holds the takes already tempo'd by 1.14 with `atempo` (pitch kept), so picture and voice stay in sync.
@@ -105,7 +106,7 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 
   | | Cakar ayam (4 pairs) | Rule for new topics |
   |---|---|---|
-  | VO words (numbers as words, "titik ko" = 2) | 130 | per-section budget × number of pairs (planning.md) |
+  | VO words (numbers as words, "dot ko" = 2) | 130 | per-section budget × number of pairs (planning.md) |
   | Natural VO, sum of the 11 files | 62.0 s | about 2.1 words/s |
   | Natural edit `REAL_TOTAL` (VO + gaps + 2 s loop back) | 71.6 s | VO + the same short gaps (about 0.25 s between lines) |
   | `PACE` | 1.14× | **1.14×** (locked, picture and VO) |
@@ -116,7 +117,7 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 
 ## 6. caritukang.co outro (locked)
 
-- **VO** (`[warmly]`): "Butuh tukang yang ngerti cara yang bener? Cari aja di caritukang titik ko. Cek review-nya dulu sebelum memesan yaa."
+- **VO** (`[warmly]`): "Butuh tukang yang ngerti cara yang bener? Cari aja di caritukang dot ko. Cek review-nya dulu sebelum memesan yaa."
 - **Captions**, in order:
   1. Butuh tukang
   2. yang ngerti

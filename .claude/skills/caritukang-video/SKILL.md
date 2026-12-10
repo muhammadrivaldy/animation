@@ -34,7 +34,7 @@ Exact values and code live in **`references/locked-specs.md`**. Read it before w
 5. **Voice over.**
    - Voice and model: ElevenLabs "Jonathan Wiratama" (`QC3gSHMyKh8m20lGyUNZ`), `eleven_v4`.
    - Fixed tags: `[dramatically]` on the hook, `[excited]` on the first solusi, `[warmly]` on the CTA.
-   - Write numbers as words. Write the domain as **"caritukang titik ko"**.
+   - Write numbers as words. Write the domain as **"caritukang dot ko"**. Write spoken acronyms in lowercase ("toa") so they are not spelled out.
    - **Pace is locked at 1.14×, length is not.** Time everything from the VO takes, then the one composition plays the whole edit, VO included, at 1.14× (`PACE`), with `vo/` pre-tempo'd by the same factor so picture and VO always match. The video's length follows the content.
 6. **caritukang.co outro.** Locked CTA lines plus the phone showing `public/caritukang-screen.mp4`, then the camera glides back to shot 1. Mention only these features: finding a tukang online and reviews.
 7. **Instagram caption.** Every video ships with a caption (`<slug>/caption.md`, copied to `out/<slug>-caption.txt`): a hook line, a short summary with the count of masalah (no list, no numbers), "Tonton sampai habis", the fixed caritukang.co line, and about 6 hashtags ending in `#caritukang`.
@@ -80,7 +80,7 @@ Follow **`references/production.md`** step by step. In short:
 2. **Build and check the scenes.** Build the scenes on the story clock. Check them with still contact sheets before any audio.
 3. **Make the VO.**
    - Tell the user the estimated ElevenLabs credits in one line first.
-   - Generate one file per section with 2 takes each.
+   - Generate one file per line with **one take** (`generations_count: 1`). The 1.14× pace is added locally afterwards, for free.
    - Transcribe the picks with Scribe (free) to get word timestamps.
    - Normalise loudness with `scripts/audio.sh`.
 4. **Add SFX.** Reuse the shared `public/sfx/` library first. Generate only the missing sounds: short prompts, one sound each.
@@ -103,7 +103,7 @@ A video is not finished until all three are in `out/`: the mp4, the thumbnail an
 - **Private data in the recording.** Never use more than the first 12.6 s of the raw recording `assets/recordings/video-caritukang.mp4`. After about 14 s it shows Google account data.
 - **ElevenLabs credits.**
   - Generations spend the user's credits. Never re-call a generation to retry.
-  - Leave the take count at its default.
+  - One take per line: always pass `generations_count: 1` (the tool defaults to 2).
   - Don't poll a run; one `creative_get_flow_run_status` call after transcription is fine.
 - **Time.** All motion comes from `useCurrentFrame()`. Scenes run on the story clock `storyT(real)`. Captions, VO and SFX run on the real clock.
 - **Rendering.** Render on the local AMD GPU (`angle-egl` is set in `remotion.config.ts`). Run long renders in the background.

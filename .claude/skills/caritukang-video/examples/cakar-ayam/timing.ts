@@ -130,7 +130,7 @@ export const SFX: {file: string; at: number; vol: number}[] = [
 	{file: 'swoosh', at: 69.6, vol: 0.3},
 ];
 
-/** caritukang.co tag pulses while the VO says "caritukang titik ko". */
+/** caritukang.co tag pulses while the VO says "caritukang dot ko". */
 export const BRAND_PULSE: [number, number] = [65.2, 66.6];
 
 /** Captions on the real clock, one chunk per spoken beat (Scribe word starts). */

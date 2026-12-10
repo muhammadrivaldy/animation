@@ -36,7 +36,7 @@
 
 **Catatan VO:**
 - Tulis angka sebagai kata ("satu sampai satu setengah meter", "lima senti").
-- Ucapkan "caritukang titik ko" (ko seperti di "kotak"; "co" dibaca gaya Inggris dan ditolak).
+- Ucapkan "caritukang dot ko" (ko seperti di "kotak"; "co" dibaca gaya Inggris dan ditolak).
 - Generate per bagian (11 file) supaya bisa diulang per kalimat.
 
 ## Aset

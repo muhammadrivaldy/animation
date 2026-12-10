@@ -73,10 +73,11 @@ VO is never in `public/`: `const voSet = VO_FILES` (from `./vo.ts`) and `<Html5A
 ## B3 · VO (ElevenLabs MCP, `plugin:elevenlabs:elevenlabs`)
 
 1. Call `creative_create_flow` once and reuse its `flow_id` for every call.
-2. Call `account_get_usage` and tell the user the estimate in one line. The cost is about 15 credits per second of speech × 2 takes, so about 1,800 credits for a full video.
+2. Call `account_get_usage` and tell the user the estimate in one line. The cost is about 15 credits per second of speech, one take per line (about 900 credits for a cakar-ayam-sized video). If the remaining credits don't cover it, say so before generating anything.
 3. Make one `creative_generate_speech` call per section, run in parallel:
    - `model_id: eleven_v4`, `voice_id: QC3gSHMyKh8m20lGyUNZ`, with the tags from locked-specs §5;
-   - leave `generations_count` at its default of 2.
+   - always pass `generations_count: 1` — **one take per line** (user, 2026-12-09: two takes doubled the cost). The tool's own default is 2, so never leave it out.
+   - The 1.14× pace is never part of the generation (eleven_v4 has no speed setting here): it is applied locally and for free by `audio.sh vo` in step 7.
 4. Call `creative_get_generations` (up to 4 ids per call, free) and use the `preview_url`s to download:
 
    ```bash
@@ -84,12 +85,12 @@ VO is never in `public/`: `const voSet = VO_FILES` (from `./vo.ts`) and `<Html5A
    ```
 
    Save the files into `assets/audio/<slug>/vo-takes/`, then check their lengths with ffprobe.
-5. Pick a take per section. By default take A, unless B fits the slot better.
+5. There is one take per line, so it is the pick. If a line is clearly wrong (wrong word, wrong stress, "dot ko" misread), tell the user, say what a redo of that one line costs, and regenerate it only on their yes (again one take).
 6. Get word timestamps:
    - Call `creative_add_flow_asset_node` with the take's `generation_id`. If it returns the original TTS node, use that node.
    - Call `creative_transcribe_audio` with `model_id eleven_scribe_v1` and `connect_from: [node]`. It costs 0 credits.
    - Make one `creative_get_flow_run_status` call with all the session ids. It returns `transcripts[].words[]` with start and end times in seconds.
-   - Check that the transcript matches the script, including "titik ko".
+   - Check that the transcript matches the script, including "dot ko".
 7. Normalise the pick and tempo it to the video pace, straight into the topic's `vo/` folder (one VO version only; keep the raw takes in `assets/audio/<slug>/vo-takes/`):
 
    ```bash

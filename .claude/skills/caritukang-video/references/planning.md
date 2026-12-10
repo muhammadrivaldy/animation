@@ -45,7 +45,7 @@ Use the same columns as the cakar ayam file:
 | SOLUSI #1 (`[excited]`, starts "Solusinya: …") | 12–15 | ≈ 6–7.5 s |
 | Other SOLUSI | 12–15 | ≈ 6–7.5 s |
 | Rangkuman ("<N> hal kecil, tapi nentuin rumahmu <kuat/aman> atau nggak.") | ≈ 9 | ≈ 4 s |
-| CTA (locked text, see locked-specs §6; "titik ko" counts as 2 words) | 19 | ≈ 7 s |
+| CTA (locked text, see locked-specs §6; "dot ko" counts as 2 words) | 19 | ≈ 7 s |
 
 - **Estimate the length** and tell the user in A1 and A2: video seconds ≈ VO words × 0.485 (cakar ayam: 130 words → about 63 s at 1.14×).
 
@@ -62,7 +62,7 @@ Use the same columns as the cakar ayam file:
   - Bold the key chunk and give its colour: red = masalah, yellow = istilah/angka, green = solusi.
   - No trailing "." or ",".
 - **Narasi column:**
-  - Numbers as words; the domain is "caritukang titik ko".
+  - Numbers as words; the domain is "caritukang dot ko".
   - Casual language: nggak, aja, bener.
   - Speak to the viewer as "kamu".
 - **SFX column:** one short sound per action, named plainly (e.g. "sekop ×4", "retak beton").
