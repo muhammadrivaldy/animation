@@ -71,7 +71,7 @@ Numbers are written the way the VO should say them ("biasanya/sekitar"). Each st
 
 ### 4. Korsleting Listrik
 - **Hook:** a stacked plug sparks, smoke comes up through the ceiling, and the cutaway shows a melted cable.
-- **Masalah → solusi:** plugs stacked on one socket. The cable is too thin for the load. Cables in the ceiling have no conduit, so rats chew them. Joints are just twisted and taped with no junction box. The MCB is oversized, so it never trips.
+- **Masalah → solusi:** plugs stacked on one socket. The cable is too thin for the load. Cables in the ceiling have no conduit, so rats chew them. Joints are just twisted and taped with no junction box. One MCB serves the whole house, sized for the total load rather than the cable, so a thin cable overheats without it tripping (split the circuits into groups in an MCB box, each MCB matched to its cable: typically about 10 A for 1.5 mm², about 16 A for 2.5 mm²). ELCB/RCBO for wet areas belongs to #11 Petir & Grounding.
 - **Why:** shorts cause most house fires in local data: about 70% in Jakarta in 2023, and about 34–50% in Depok, Malang and Banyuwangi. Very shareable as "kirim ke orang tua".
 
 ### 5. Septic Tank & Sumur
