@@ -20,6 +20,11 @@
     "menara-toa",
     "atap-baja-ringan",
     "rumah-baru-retak",
+    "atap-bocor",
+    "tembok-rembes",
+    "korsleting-listrik",
+    "septic-tank",
+    "tukang-ngeyel",
     "remotion.config.ts"
   ]
 }
