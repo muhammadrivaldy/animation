@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "studio-rumah-baru-retak",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["remotion", "studio", "rumah-baru-retak/index.ts", "--port", "3011", "--no-open"],
+      "port": 3011
+    }
+  ]
+}
