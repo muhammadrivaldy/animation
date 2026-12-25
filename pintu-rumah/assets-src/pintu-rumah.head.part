@@ -1,0 +1,31 @@
+/**
+ * pintu-rumah v1 — a house front door, close to realistic, built for the "pintu buka ke dalam vs ke luar" story.
+ *
+ * Local space: the doorway stands in the wall plane, width along x (hinge side at x = −lebar/2), height along y
+ * from the finished floor (y = 0), wall thickness along z: z = 0 is the OUTSIDE wall face, z = −tebal the inside
+ * face, +z = outside. Same door size and kusen section as main-house (1.0 × 2.1 m, kusen 5.5 × 11.3 cm), so it
+ * can replace the main-house door in place.
+ *
+ * - kusen kayu (jambs + head) with a sponning stop strip on the side the leaf closes against, marble sill;
+ * - raised-panel leaf (4 panels each face) in varnished timber;
+ * - three butt hinges (engsel kupu-kupu) with five knuckles, steel leaves mortised into the door edge and the
+ *   jamb, screws, and a loose pin with a button head that can be driven out (`pen`);
+ * - mortise lock: lock case inside the leaf, faceplate, latch, a square deadbolt (`kunci`) into a strike plate,
+ *   lever handles and key escutcheons on both faces;
+ * - `arah` 'luar' = opens outwards, leaf in the outside rebate, hinge knuckles OUTSIDE; 'dalam' = opens
+ *   inwards, knuckles inside, from outside only a flat leaf;
+ * - `engsel` 'anti-maling' adds two steel hinge bolts (pasak pengaman) on the hinge edge that sit in strike
+ *   holes in the jamb when the door is shut, so the leaf cannot be lifted out even with the pins gone;
+ * - `angkat` lifts the leaf out on the hinge side (it pivots on the still-locked deadbolt), `xray` makes the
+ *   timber see-through to show the mortised hardware, `sorot` glows one part (red/green/yellow language),
+ *   `busur` draws the swing arc on the floor, `dinding` adds a plastered wall chunk + floor for stand-alone use.
+ * PBR materials with procedural maps, the same filmic response and sky/room reflections as main-house v4.
+ */
+import React, {useMemo} from 'react';
+import * as THREE from 'three';
+import {useThree} from '@react-three/fiber';
+import {Line} from '@react-three/drei';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {type V3, worldUV} from '@bank/core/lib/geometry';
+import {mulberry32} from '@bank/core/lib/textures';
+

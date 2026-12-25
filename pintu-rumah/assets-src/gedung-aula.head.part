@@ -1,0 +1,30 @@
+/**
+ * gedung-aula v1 — a gedung serbaguna (multi-purpose hall) dressed for a resepsi pernikahan, close to realistic,
+ * built for the "pintu aula harus buka ke luar" story.
+ *
+ * Local space, metres: the hall is 12 × 14 m, x ∈ [−6, 6], z ∈ [−14, 0], ground y = 0, finished floor y = FL (0.3,
+ * on a raised slab). It is SECTIONED at z = 0 (the front is cut away, like main-house) so the room reads from the
+ * front; the ridge runs along z. The exit door (a 1.8 m double door) is in the RIGHT wall (x = +6) near the cut,
+ * centred on z = EXIT.zc, with a concrete canopy, steps down to the yard, the "GEDUNG SERBAGUNA" letters above it,
+ * janur kuning and a papan bunga outside.
+ *
+ * - brick walls with plaster skins (cut faces show the brick courses), pilasters, timber wainscot, tall windows with
+ *   kusen + glass, gypsum plafon with downlights, three crystal chandeliers, white/gold ceiling drapes;
+ * - steel portal truss + gording + zincalume roof sheets with ribs and gutters;
+ * - 60×60 glossy keramik, a maroon carpet aisle, rows of covered banquet chairs with gold sashes, a buffet line
+ *   with chafing dishes, the pelaminan (platform, carved white-gold backdrop, loveseat, flower stands, lamps),
+ *   speakers, a lit green KELUAR sign over the exit;
+ * - exit door: `arah` 'dalam' (opens into the hall, pull handles) or 'luar' (opens out, with a panic bar /
+ *   palang dorong on the inside), `buka` both leaves, `palangTekan` presses the bar, `sorot` glows the door or the
+ *   bar, `busur` draws both swing arcs on the floor;
+ * - `lampu` adds warm point lights inside.
+ * PBR with the main-house v4 procedural maps, filmic response and sky/room reflections.
+ */
+import React, {useMemo} from 'react';
+import * as THREE from 'three';
+import {useThree} from '@react-three/fiber';
+import {Line} from '@react-three/drei';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {type V3, worldUV} from '@bank/core/lib/geometry';
+import {mulberry32} from '@bank/core/lib/textures';
+

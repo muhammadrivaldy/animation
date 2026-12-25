@@ -1,0 +1,25 @@
+{
+  "id": "gedung-aula",
+  "name": "Gedung aula / serbaguna (resepsi, pintu darurat)",
+  "kind": "3d",
+  "description": "Realistic 12 × 14 m gedung serbaguna dressed for a resepsi pernikahan, sectioned at z = 0 so the room reads from the front: brick walls with plaster skins (cut faces show the courses), pilasters, timber wainscot, tall windows with kusen and glass, gypsum plafon with downlights, three crystal chandeliers, ceiling drapes, steel portal trusses + gording under ribbed zincalume sheets with gutters, glossy 60×60 keramik, maroon carpet aisle, 72 covered banquet chairs with gold sashes, a buffet line with chafing dishes, the pelaminan (platform, carved white-gold backdrop with arch and wings, loveseat, parents' chairs, flower stands, lamps), speakers and a lit green KELUAR sign. In the right wall (x = +6) a 1.8 m exit double door: arah 'dalam' opens into the hall (pull handles), 'luar' opens out with a panic bar (palang dorong) on the inside; buka swings both leaves, palangTekan presses the bar, sorot glows the leaves or the bar, busur draws both swing arcs. Outside the exit: granite steps, concrete canopy, GEDUNG SERBAGUNA letters, janur kuning on bamboo poles and a papan bunga. Optional warm point lights inside. PBR with the main-house v4 procedural maps, filmic response and sky reflections. For egress / fire-safety topics (arah bukaan pintu darurat) and any event-hall scene.",
+  "tags": ["aula", "gedung", "serbaguna", "hall", "resepsi", "pernikahan", "wedding", "pintu-darurat", "exit", "panic-bar", "evakuasi", "kebakaran", "interior", "cutaway", "realistic", "pbr", "site-cutaway"],
+  "export": "GedungAula",
+  "space": "local",
+  "props": {
+    "arah": {"type": "enum", "values": ["luar", "dalam"], "default": "luar", "doc": "Exit door opens out (with panic bar) or into the hall."},
+    "buka": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0, "animated": true, "doc": "Both exit leaves, 0 = shut, 1 = open 90°."},
+    "palangTekan": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0, "animated": true, "doc": "Panic bar pressed (arah luar)."},
+    "sorot": {"type": "enum", "values": ["none", "pintu", "palang"], "default": "none", "doc": "Part that glows."},
+    "sorotWarna": {"type": "color", "default": "#2BB673", "doc": "Glow colour."},
+    "sorotK": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 1, "animated": true, "doc": "Glow strength."},
+    "busur": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0, "animated": true, "doc": "Swing arcs on the floor."},
+    "busurWarna": {"type": "color", "default": "#2BB673", "doc": "Arc colour."},
+    "lampu": {"type": "boolean", "default": true, "doc": "Warm point lights inside."},
+    "janur": {"type": "boolean", "default": true, "doc": "Janur kuning + papan bunga outside the exit."}
+  },
+  "needs": [],
+  "deps": {"core": 1},
+  "preview": {"camera": {"p": [15, 9, 11], "target": [1.5, 1.5, -5], "fov": 40}, "timeline": {"seconds": 4, "props": {"buka": [0, 1], "palangTekan": [0, 1]}}},
+  "origin": "animation/pintu-rumah/assets-src (pintu buka ke dalam vs ke luar)"
+}

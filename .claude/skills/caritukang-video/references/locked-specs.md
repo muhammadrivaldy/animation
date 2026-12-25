@@ -38,6 +38,7 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
   - 3D arrows.
   - Label or callout cards on the 3D scene.
   - MASALAH/SOLUSI chips.
+- **Pemeran are occluded (HARD RULE, user 2026-12-21):** the 2D cast is an overlay, so every figure behind a wall, ceiling or shut door must be masked by it with `kit/Occlusion.ts` (`occlusionMask` + `maskStyle`, occluders listed per story time). A figure is visible only through the section cut, an open doorway or a window. Never let anyone show through a wall; if the mask hides someone a shot needs, move the camera or the figure.
 - **Rewind transition** (MASALAH #1 → SOLUSI #1): use `RewindOverlay` (a VHS ◀◀). The house state reverses over about 0.7 s.
 - **Detail over speed:** the user wants it "detail dan real". Show real construction steps in the correct order; for example, check verticality before pouring.
 

@@ -68,6 +68,7 @@ VO is never in `public/`: `const voSet = VO_FILES` (from `./vo.ts`) and `<Html5A
   - ink and toon look;
   - captions centred and inside the frame;
   - nothing hidden by soil faces (see the `NO_FACE` trick in `kit/SoilSection.tsx`);
+  - no pemeran showing through a wall, ceiling or shut door (every Cast figure goes through `kit/Occlusion.ts`; see `pintu-rumah/occluders.ts`);
   - real construction order.
 
 ## B3 · VO (ElevenLabs MCP, `plugin:elevenlabs:elevenlabs`)

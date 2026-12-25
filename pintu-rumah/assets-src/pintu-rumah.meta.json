@@ -1,0 +1,31 @@
+{
+  "id": "pintu-rumah",
+  "name": "Pintu rumah (engsel, kunci, buka ke luar / ke dalam)",
+  "kind": "3d",
+  "description": "Realistic house front door that drops into the main-house doorway (1.0 × 2.1 m, same kusen section): kusen kayu with sponning stop, marble sill, raised-panel varnished leaf, three butt hinges (engsel kupu-kupu) with five knuckles, mortised steel leaves, screws and loose button-head pins, mortise lock with faceplate, latch, deadbolt into a strike plate, lever handles and key escutcheons on both faces. arah 'luar' opens outwards with the hinge knuckles outside; 'dalam' opens inwards with the hinges inside. Animations: swing (buka), deadbolt (kunci), hinge pins driven out top-first and dropping to the floor (pen), leaf lifted out on the hinge side pivoting on the locked deadbolt (angkat). engsel 'anti-maling' adds two steel hinge bolts (pasak pengaman) into strike holes in the jamb. xray turns the timber see-through to show the mortised hardware, sorot glows the hinges / lock / pasak / leaf in the red-green-yellow language, busur draws the swing arc on the floor. PBR with the main-house v4 procedural maps, filmic response and sky reflections. For security topics (maling, engsel di luar) and egress topics (arah bukaan pintu).",
+  "tags": ["pintu", "door", "engsel", "hinge", "kunci", "lock", "kusen", "maling", "keamanan", "anti-maling", "realistic", "pbr", "site-cutaway"],
+  "export": "PintuRumah",
+  "space": "local",
+  "props": {
+    "arah": {"type": "enum", "values": ["luar", "dalam"], "default": "luar", "doc": "luar = opens outwards (hinge knuckles outside), dalam = opens inwards (hinges inside)."},
+    "buka": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0, "animated": true, "doc": "Swing, 0 = shut, 1 = open 90°."},
+    "kunci": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 1, "animated": true, "doc": "Deadbolt (lidah kunci) out, 1 = locked."},
+    "pen": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0, "animated": true, "doc": "Hinge pins driven out, top hinge first; each rises out of its knuckles then drops to the floor."},
+    "angkat": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0, "animated": true, "doc": "Leaf lifted out on the hinge side, pivoting on the lock edge (0..1 ≈ 0..30°)."},
+    "engsel": {"type": "enum", "values": ["biasa", "anti-maling"], "default": "biasa", "doc": "anti-maling adds two hinge bolts (pasak pengaman) on the hinge edge."},
+    "xray": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0, "animated": true, "doc": "Timber see-through to show the mortised hardware."},
+    "sorot": {"type": "enum", "values": ["none", "engsel", "kunci", "pasak", "daun"], "default": "none", "doc": "Part that glows."},
+    "sorotWarna": {"type": "color", "default": "#FF3B30", "doc": "Glow colour (red masalah, green solusi, yellow istilah)."},
+    "sorotK": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 1, "animated": true, "doc": "Glow strength."},
+    "busur": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0, "animated": true, "doc": "Swing arc on the floor, draws in 0..1."},
+    "busurWarna": {"type": "color", "default": "#FF3B30", "doc": "Arc colour."},
+    "lebar": {"type": "number", "min": 0.7, "max": 1.2, "step": 0.01, "default": 1.0, "doc": "Opening width incl. kusen (m)."},
+    "tinggi": {"type": "number", "min": 1.9, "max": 2.4, "step": 0.01, "default": 2.1, "doc": "Height incl. kusen head (m)."},
+    "tebal": {"type": "number", "min": 0.1, "max": 0.3, "step": 0.01, "default": 0.15, "doc": "Wall thickness (m)."},
+    "dinding": {"type": "boolean", "default": true, "doc": "Plastered wall chunk + floor around the door (turn off when set into main-house)."}
+  },
+  "needs": [],
+  "deps": {"core": 1},
+  "preview": {"camera": {"p": [1.9, 1.5, 2.6], "target": [0, 1.0, 0], "fov": 40}, "timeline": {"seconds": 4, "props": {"pen": [0, 1], "angkat": [0, 1]}}},
+  "origin": "animation/pintu-rumah/assets-src (pintu buka ke dalam vs ke luar)"
+}
