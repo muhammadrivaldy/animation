@@ -1,0 +1,16 @@
+from kit import *
+mulai(); a=Aset('uji',3)
+W,D,H=6,5,3
+w=dinding(a,(-W/2,D/2),(W/2,D/2),H,lubang=[(0.8,0.9,2.2,2.3),(3.6,0,5.0,2.3)],band=(0.8,'dinding2'))
+with w.di(1.5,0.9): jendela(a,1.4,1.4,'kaca',buka=0.5,angin=0.3)
+with w.di(4.3,0): pintu(a,1.4,2.3,'panel',buka=0.3,angin=0.25)
+w=dinding(a,(W/2,D/2),(W/2,-D/2),H+1.6,puncak=lambda u:H+1.6-abs(u-D/2)*1.6/(D/2),rata=H,lubang=[(1.5,0.9,2.9,2.3)])
+with w.di(2.2,0.9): jendela(a,1.4,1.4,'krepyak',buka=0.8)
+dinding(a,(W/2,-D/2),(-W/2,-D/2),H)
+w=dinding(a,(-W/2,-D/2),(-W/2,D/2),H+1.6,puncak=lambda u:H+1.6-abs(u-D/2)*1.6/(D/2),rata=H,luar='tembok-bata',lubang=[(1.5,0.9,2.9,2.3)])
+with w.di(2.2,0.9): jendela(a,1.4,1.4,'nako')
+pelat(a,(-W/2-.4,0,-D/2-.4),(W/2+.4,0.0,D/2+1.4),'beton')
+a.grup('atap')
+for p in pelana(-W/2-.6,W/2+.6,-D/2-.7,D/2+.7,H-.45,2.05): genteng(a,p); kaso(a,p); lisplang(a,p[0],p[1])
+bubungan(a,(-W/2-.6,H+1.6,0),(W/2+.6,H+1.6,0))
+simpan(a)

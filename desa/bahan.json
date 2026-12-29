@@ -1,0 +1,2242 @@
+{
+ "kulit": [
+  "cat",
+  "kayu",
+  "papan",
+  "beton",
+  "bata",
+  "batu",
+  "genteng",
+  "besi",
+  "seng",
+  "karat",
+  "kain",
+  "tanah",
+  "aspal",
+  "bambu",
+  "gedhek",
+  "keramik",
+  "jerami",
+  "casing",
+  "rumput",
+  "bulu",
+  "daun",
+  "polos",
+  "bata-tembok",
+  "pasir",
+  "air",
+  "noda"
+ ],
+ "bahan": {
+  "dinding": {
+   "kulit": 0,
+   "warna": "#F8F1E1",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.02,
+   "splash": 1,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "dinding2": {
+   "kulit": 0,
+   "warna": "#7E9A86",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.02,
+   "splash": 1,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kusen": {
+   "kulit": 1,
+   "warna": "#6B4128",
+   "tile": [
+    1.2,
+    0.3
+   ],
+   "rough": 0.6,
+   "shine": 0.1,
+   "mirror": 0.02,
+   "vary": 0.1,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "dalam": {
+   "kulit": 0,
+   "warna": "#F6F1E6",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.5,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.02,
+   "splash": 0.35,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "putih": {
+   "kulit": 0,
+   "warna": "#FAF8F2",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.6,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.6,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plester": {
+   "kulit": 0,
+   "warna": "#A9A39A",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 1.0,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.06,
+   "splash": 1,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "hijau": {
+   "kulit": 0,
+   "warna": "#4E8F62",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.03,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.8,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "hijau-muda": {
+   "kulit": 0,
+   "warna": "#B9D3B4",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.8,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "biru": {
+   "kulit": 0,
+   "warna": "#4B76A8",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.03,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.8,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "biru-muda": {
+   "kulit": 0,
+   "warna": "#B7CEDD",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.8,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "merah": {
+   "kulit": 0,
+   "warna": "#B23A2E",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.03,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.8,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kuning": {
+   "kulit": 0,
+   "warna": "#E7C65C",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.03,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.8,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "krem": {
+   "kulit": 0,
+   "warna": "#E6D7B4",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.8,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "pink": {
+   "kulit": 0,
+   "warna": "#E3A5B3",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.8,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "oranye": {
+   "kulit": 0,
+   "warna": "#D98A45",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.7,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.03,
+   "splash": 0.8,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "hitam-cat": {
+   "kulit": 0,
+   "warna": "#2C2C2E",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.6,
+   "shine": 0.06,
+   "mirror": 0.02,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "papan-tulis": {
+   "kulit": 0,
+   "warna": "#F3F4F2",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.1,
+   "shine": 0.3,
+   "mirror": 0.1,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plafon": {
+   "kulit": 0,
+   "warna": "#EFEDE5",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.4,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.02,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "jati": {
+   "kulit": 1,
+   "warna": "#8A5A34",
+   "tile": [
+    1.2,
+    0.3
+   ],
+   "rough": 0.8,
+   "shine": 0.08,
+   "mirror": 0.02,
+   "vary": 0.16,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "jati-tua": {
+   "kulit": 1,
+   "warna": "#5A3A24",
+   "tile": [
+    1.2,
+    0.3
+   ],
+   "rough": 0.8,
+   "shine": 0.1,
+   "mirror": 0.03,
+   "vary": 0.16,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kayu-muda": {
+   "kulit": 1,
+   "warna": "#C49A66",
+   "tile": [
+    1.2,
+    0.3
+   ],
+   "rough": 0.8,
+   "shine": 0.04,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kayu-cat": {
+   "kulit": 1,
+   "warna": "#3F6E5A",
+   "tile": [
+    1.2,
+    0.3
+   ],
+   "rough": 0.5,
+   "shine": 0.1,
+   "mirror": 0.02,
+   "vary": 0.06,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kayu-biru": {
+   "kulit": 1,
+   "warna": "#3E6C96",
+   "tile": [
+    1.2,
+    0.3
+   ],
+   "rough": 0.5,
+   "shine": 0.1,
+   "mirror": 0.02,
+   "vary": 0.06,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kayu-putih": {
+   "kulit": 1,
+   "warna": "#E9E4D6",
+   "tile": [
+    1.2,
+    0.3
+   ],
+   "rough": 0.4,
+   "shine": 0.06,
+   "mirror": 0,
+   "vary": 0.06,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "papan-lapuk": {
+   "kulit": 2,
+   "warna": "#8E8272",
+   "tile": [
+    1.2,
+    0.6
+   ],
+   "rough": 1.1,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.22,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "bambu": {
+   "kulit": 13,
+   "warna": "#C3A868",
+   "tile": [
+    1.0,
+    0.25
+   ],
+   "rough": 0.8,
+   "shine": 0.14,
+   "mirror": 0.03,
+   "vary": 0.2,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "bambu-hijau": {
+   "kulit": 13,
+   "warna": "#7E9450",
+   "tile": [
+    1.0,
+    0.25
+   ],
+   "rough": 0.8,
+   "shine": 0.14,
+   "mirror": 0.03,
+   "vary": 0.2,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "bambu-tua": {
+   "kulit": 13,
+   "warna": "#94805A",
+   "tile": [
+    1.0,
+    0.25
+   ],
+   "rough": 0.9,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.22,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "gedhek": {
+   "kulit": 14,
+   "warna": "#B99C68",
+   "tile": [
+    0.6,
+    0.6
+   ],
+   "rough": 1.2,
+   "shine": 0.04,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0.5,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "beton": {
+   "kulit": 3,
+   "warna": "#A5A198",
+   "tile": [
+    1.0,
+    1.0
+   ],
+   "rough": 0.8,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0.5,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "beton-tua": {
+   "kulit": 3,
+   "warna": "#8B877C",
+   "tile": [
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.12,
+   "splash": 0.8,
+   "grid": 0,
+   "moss": 0.5,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "semen": {
+   "kulit": 3,
+   "warna": "#B4AFA4",
+   "tile": [
+    2.0,
+    2.0
+   ],
+   "rough": 0.35,
+   "shine": 0.03,
+   "mirror": 0,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "bata": {
+   "kulit": 4,
+   "warna": "#B0623F",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 0.9,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "tembok-bata": {
+   "kulit": 22,
+   "warna": "#A8674A",
+   "tile": [
+    1.04,
+    1.04
+   ],
+   "rough": 1.3,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.06,
+   "splash": 0.6,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "batu": {
+   "kulit": 5,
+   "warna": "#7E7A73",
+   "tile": [
+    0.6,
+    0.6
+   ],
+   "rough": 1.1,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.22,
+   "splash": 0.3,
+   "grid": 0,
+   "moss": 0.3,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "batu-gelap": {
+   "kulit": 5,
+   "warna": "#4E4D4C",
+   "tile": [
+    0.6,
+    0.6
+   ],
+   "rough": 1.0,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0.2,
+   "grid": 0,
+   "moss": 0.3,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "genteng": {
+   "kulit": 6,
+   "warna": "#A35A3E",
+   "tile": [
+    0.5,
+    0.5
+   ],
+   "rough": 0.9,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.26,
+   "splash": 0,
+   "grid": 0,
+   "moss": 1,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "genteng-tua": {
+   "kulit": 6,
+   "warna": "#7A5243",
+   "tile": [
+    0.5,
+    0.5
+   ],
+   "rough": 1.0,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.28,
+   "splash": 0,
+   "grid": 0,
+   "moss": 1.6,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "genteng-hijau": {
+   "kulit": 6,
+   "warna": "#3F7A58",
+   "tile": [
+    0.5,
+    0.5
+   ],
+   "rough": 0.6,
+   "shine": 0.18,
+   "mirror": 0.05,
+   "vary": 0.12,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0.4,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "asbes": {
+   "kulit": 3,
+   "warna": "#A2A096",
+   "tile": [
+    1.0,
+    1.0
+   ],
+   "rough": 0.7,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0,
+   "grid": 0,
+   "moss": 1.2,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "keramik-putih": {
+   "kulit": 15,
+   "warna": "#E9E5DA",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.2,
+   "shine": 0.22,
+   "mirror": 0.1,
+   "vary": 0.02,
+   "splash": 0,
+   "grid": 0.4,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "keramik-merah": {
+   "kulit": 15,
+   "warna": "#9E4A38",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.2,
+   "shine": 0.18,
+   "mirror": 0.07,
+   "vary": 0.04,
+   "splash": 0,
+   "grid": 0.3,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "keramik-hijau": {
+   "kulit": 15,
+   "warna": "#5E8F77",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.2,
+   "shine": 0.2,
+   "mirror": 0.08,
+   "vary": 0.04,
+   "splash": 0,
+   "grid": 0.2,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "tegel": {
+   "kulit": 15,
+   "warna": "#C9B98F",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.3,
+   "shine": 0.1,
+   "mirror": 0.04,
+   "vary": 0.05,
+   "splash": 0,
+   "grid": 0.2,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "tegel-abu": {
+   "kulit": 15,
+   "warna": "#8D8F8C",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.3,
+   "shine": 0.1,
+   "mirror": 0.04,
+   "vary": 0.05,
+   "splash": 0,
+   "grid": 0.2,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "granit": {
+   "kulit": 15,
+   "warna": "#D8CFC0",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.1,
+   "shine": 0.35,
+   "mirror": 0.18,
+   "vary": 0.02,
+   "splash": 0,
+   "grid": 0.6,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "besi": {
+   "kulit": 7,
+   "warna": "#3C3E42",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.8,
+   "shine": 0.16,
+   "mirror": 0.06,
+   "vary": 0.1,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "besi-putih": {
+   "kulit": 7,
+   "warna": "#DFE0DC",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.5,
+   "shine": 0.16,
+   "mirror": 0.05,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "besi-hijau": {
+   "kulit": 7,
+   "warna": "#3F7F5C",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.6,
+   "shine": 0.16,
+   "mirror": 0.05,
+   "vary": 0.08,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "besi-biru": {
+   "kulit": 7,
+   "warna": "#3B6FA3",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.6,
+   "shine": 0.16,
+   "mirror": 0.05,
+   "vary": 0.08,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "besi-merah": {
+   "kulit": 7,
+   "warna": "#B7362C",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.6,
+   "shine": 0.16,
+   "mirror": 0.05,
+   "vary": 0.08,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "besi-kuning": {
+   "kulit": 7,
+   "warna": "#E2B53B",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.6,
+   "shine": 0.16,
+   "mirror": 0.05,
+   "vary": 0.08,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "galvanis": {
+   "kulit": 8,
+   "warna": "#AEB4B8",
+   "tile": [
+    0.6,
+    0.6
+   ],
+   "rough": 0.5,
+   "shine": 0.25,
+   "mirror": 0.16,
+   "vary": 0.08,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "alumunium": {
+   "kulit": 8,
+   "warna": "#C9CDD0",
+   "tile": [
+    0.6,
+    0.6
+   ],
+   "rough": 0.15,
+   "shine": 0.3,
+   "mirror": 0.2,
+   "vary": 0.03,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "krom": {
+   "kulit": 21,
+   "warna": "#C6CBD0",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.9,
+   "mirror": 0.6,
+   "vary": 0.02,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "seng": {
+   "kulit": 8,
+   "warna": "#A9AFB2",
+   "tile": [
+    0.6,
+    0.6
+   ],
+   "rough": 0.5,
+   "shine": 0.2,
+   "mirror": 0.12,
+   "vary": 0.12,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "seng-karat": {
+   "kulit": 9,
+   "warna": "#9A6A4C",
+   "tile": [
+    0.5,
+    0.5
+   ],
+   "rough": 0.8,
+   "shine": 0.03,
+   "mirror": 0.02,
+   "vary": 0.24,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "seng-biru": {
+   "kulit": 8,
+   "warna": "#4F7F9E",
+   "tile": [
+    0.6,
+    0.6
+   ],
+   "rough": 0.4,
+   "shine": 0.16,
+   "mirror": 0.08,
+   "vary": 0.06,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "karat": {
+   "kulit": 9,
+   "warna": "#8E5230",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 1.0,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.15,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kuningan": {
+   "kulit": 21,
+   "warna": "#B8913F",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.7,
+   "mirror": 0.35,
+   "vary": 0.04,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plastik-merah": {
+   "kulit": 17,
+   "warna": "#C4342B",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.2,
+   "shine": 0.25,
+   "mirror": 0.05,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plastik-biru": {
+   "kulit": 17,
+   "warna": "#2F6DB0",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.2,
+   "shine": 0.25,
+   "mirror": 0.05,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plastik-hijau": {
+   "kulit": 17,
+   "warna": "#3D9156",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.2,
+   "shine": 0.25,
+   "mirror": 0.05,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plastik-kuning": {
+   "kulit": 17,
+   "warna": "#E8BE3A",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.2,
+   "shine": 0.25,
+   "mirror": 0.05,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plastik-putih": {
+   "kulit": 17,
+   "warna": "#EDECE6",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.2,
+   "shine": 0.25,
+   "mirror": 0.05,
+   "vary": 0.04,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plastik-hitam": {
+   "kulit": 17,
+   "warna": "#26272A",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.2,
+   "shine": 0.22,
+   "mirror": 0.04,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plastik-oranye": {
+   "kulit": 17,
+   "warna": "#E07A2C",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.2,
+   "shine": 0.25,
+   "mirror": 0.05,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "plastik-abu": {
+   "kulit": 17,
+   "warna": "#8E9396",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.2,
+   "shine": 0.2,
+   "mirror": 0.04,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "cat-motor": {
+   "kulit": 21,
+   "warna": "#B21F24",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.95,
+   "mirror": 0.3,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "cat-motor2": {
+   "kulit": 21,
+   "warna": "#1D1F23",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.8,
+   "mirror": 0.24,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "karet": {
+   "kulit": 17,
+   "warna": "#1C1C1E",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.3,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kaca": {
+   "kulit": 21,
+   "warna": "#5C7A80",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.8,
+   "mirror": 0.55,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.7
+  },
+  "kaca-buram": {
+   "kulit": 21,
+   "warna": "#C9D6D4",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.3,
+   "mirror": 0.2,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.45
+  },
+  "lampu": {
+   "kulit": 21,
+   "warna": "#FFF6DA",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.4,
+   "mirror": 0.1,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "lampu-merah": {
+   "kulit": 21,
+   "warna": "#C22018",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.9,
+   "mirror": 0.2,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "lampu-oranye": {
+   "kulit": 21,
+   "warna": "#EE8A1E",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.9,
+   "mirror": 0.2,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kain-merah": {
+   "kulit": 10,
+   "warna": "#B9322C",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 0.6,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.08,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "kain-putih": {
+   "kulit": 10,
+   "warna": "#EFECE4",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 0.6,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.05,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "kain-biru": {
+   "kulit": 10,
+   "warna": "#45699C",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 0.6,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "kain-hijau": {
+   "kulit": 10,
+   "warna": "#5A8A60",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 0.6,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "kain-batik": {
+   "kulit": 10,
+   "warna": "#7A4A2C",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 0.6,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "kain-kuning": {
+   "kulit": 10,
+   "warna": "#D9AE48",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 0.6,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "sofa": {
+   "kulit": 10,
+   "warna": "#8C4A3C",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 0.6,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.08,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kasur": {
+   "kulit": 10,
+   "warna": "#CBD5DC",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 0.5,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.06,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "karung": {
+   "kulit": 10,
+   "warna": "#D8D2BE",
+   "tile": [
+    0.25,
+    0.25
+   ],
+   "rough": 0.9,
+   "shine": 0.02,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "ikan": {
+   "kulit": 21,
+   "warna": "#8C9196",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.4,
+   "shine": 0.5,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "terpal": {
+   "kulit": 17,
+   "warna": "#2E6FA6",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.6,
+   "shine": 0.15,
+   "mirror": 0.03,
+   "vary": 0.08,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "terpal-oranye": {
+   "kulit": 17,
+   "warna": "#D9772F",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.6,
+   "shine": 0.15,
+   "mirror": 0.03,
+   "vary": 0.08,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "jok": {
+   "kulit": 10,
+   "warna": "#222326",
+   "tile": [
+    0.2,
+    0.2
+   ],
+   "rough": 0.4,
+   "shine": 0.1,
+   "mirror": 0.01,
+   "vary": 0.03,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "tanah": {
+   "kulit": 11,
+   "warna": "#8B6A4A",
+   "tile": [
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "tanah-gelap": {
+   "kulit": 11,
+   "warna": "#5B4430",
+   "tile": [
+    1.0,
+    1.0
+   ],
+   "rough": 1.1,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.12,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kompos": {
+   "kulit": 11,
+   "warna": "#4A3A2A",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 1.3,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.15,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "pasir": {
+   "kulit": 23,
+   "warna": "#CDB685",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 0.8,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.06,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "sekam": {
+   "kulit": 23,
+   "warna": "#C9A765",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 1.2,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "jerami": {
+   "kulit": 16,
+   "warna": "#C6A55E",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 1.3,
+   "shine": 0.03,
+   "mirror": 0,
+   "vary": 0.18,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "rumput-potong": {
+   "kulit": 16,
+   "warna": "#7C9A46",
+   "tile": [
+    0.8,
+    0.8
+   ],
+   "rough": 1.3,
+   "shine": 0.03,
+   "mirror": 0,
+   "vary": 0.18,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "aspal": {
+   "kulit": 12,
+   "warna": "#5B5A5C",
+   "tile": [
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "shine": 0.02,
+   "mirror": 0.01,
+   "vary": 0.04,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "daun": {
+   "kulit": 20,
+   "warna": "#4F8238",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 0.7,
+   "shine": 0.14,
+   "mirror": 0.02,
+   "vary": 0.3,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 0.6,
+   "bening": 0.0
+  },
+  "daun-muda": {
+   "kulit": 20,
+   "warna": "#8AAE45",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 0.7,
+   "shine": 0.14,
+   "mirror": 0.02,
+   "vary": 0.28,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 0.6,
+   "bening": 0.0
+  },
+  "daun-kering": {
+   "kulit": 20,
+   "warna": "#9A7A48",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 0.8,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.25,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "bunga-merah": {
+   "kulit": 21,
+   "warna": "#CF3A46",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 0.6,
+   "bening": 0.0
+  },
+  "bunga-kuning": {
+   "kulit": 21,
+   "warna": "#EFC13C",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.15,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 0.6,
+   "bening": 0.0
+  },
+  "bunga-ungu": {
+   "kulit": 21,
+   "warna": "#B05AA6",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 0.6,
+   "bening": 0.0
+  },
+  "batang": {
+   "kulit": 2,
+   "warna": "#8A7862",
+   "tile": [
+    0.6,
+    0.6
+   ],
+   "rough": 1.3,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.12,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0.6,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "sabut": {
+   "kulit": 16,
+   "warna": "#7D5B39",
+   "tile": [
+    0.5,
+    0.5
+   ],
+   "rough": 1.4,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kelapa": {
+   "kulit": 21,
+   "warna": "#7F9A3C",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.2,
+   "mirror": 0.03,
+   "vary": 0.25,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "air": {
+   "kulit": 24,
+   "warna": "#4C4334",
+   "tile": [
+    3.0,
+    3.0
+   ],
+   "rough": 1.2,
+   "shine": 0.5,
+   "mirror": 0.34,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "helai": {
+   "kulit": 20,
+   "warna": "#7FA345",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 0.3,
+   "shine": 0.1,
+   "mirror": 0,
+   "vary": 0.3,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "helai-tua": {
+   "kulit": 20,
+   "warna": "#A3A35A",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 0.3,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.3,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "padi-hijau": {
+   "kulit": 20,
+   "warna": "#6FA53B",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 0.3,
+   "shine": 0.1,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "padi-muda": {
+   "kulit": 20,
+   "warna": "#9CC455",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 0.3,
+   "shine": 0.1,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 0.8,
+   "bening": 0.0
+  },
+  "padi-kuning": {
+   "kulit": 20,
+   "warna": "#C2B04E",
+   "tile": [
+    0.4,
+    0.4
+   ],
+   "rough": 0.3,
+   "shine": 0.08,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "bulir": {
+   "kulit": 21,
+   "warna": "#D6A93F",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 1,
+   "bening": 0.0
+  },
+  "bunga-putih": {
+   "kulit": 21,
+   "warna": "#F4F1E6",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.1,
+   "splash": 0,
+   "grid": 0,
+   "moss": 0,
+   "sway": 0.8,
+   "bening": 0.0
+  },
+  "sapi": {
+   "kulit": 19,
+   "warna": "#B07A4C",
+   "tile": [
+    0.5,
+    0.5
+   ],
+   "rough": 0.8,
+   "shine": 0.06,
+   "mirror": 0,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "sapi-putih": {
+   "kulit": 19,
+   "warna": "#DDD5C6",
+   "tile": [
+    0.5,
+    0.5
+   ],
+   "rough": 0.8,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "sapi-gelap": {
+   "kulit": 19,
+   "warna": "#4B352A",
+   "tile": [
+    0.5,
+    0.5
+   ],
+   "rough": 0.8,
+   "shine": 0.06,
+   "mirror": 0,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kambing": {
+   "kulit": 19,
+   "warna": "#E6DFD0",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 1.1,
+   "shine": 0.03,
+   "mirror": 0,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kambing-coklat": {
+   "kulit": 19,
+   "warna": "#7D5236",
+   "tile": [
+    0.3,
+    0.3
+   ],
+   "rough": 1.1,
+   "shine": 0.04,
+   "mirror": 0,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "ayam-putih": {
+   "kulit": 19,
+   "warna": "#F0ECE2",
+   "tile": [
+    0.2,
+    0.2
+   ],
+   "rough": 0.9,
+   "shine": 0.03,
+   "mirror": 0,
+   "vary": 0.04,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "ayam-merah": {
+   "kulit": 19,
+   "warna": "#A8532A",
+   "tile": [
+    0.2,
+    0.2
+   ],
+   "rough": 0.9,
+   "shine": 0.08,
+   "mirror": 0.01,
+   "vary": 0.1,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "ayam-hitam": {
+   "kulit": 19,
+   "warna": "#23282A",
+   "tile": [
+    0.2,
+    0.2
+   ],
+   "rough": 0.8,
+   "shine": 0.2,
+   "mirror": 0.05,
+   "vary": 0.1,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "jengger": {
+   "kulit": 21,
+   "warna": "#C5282A",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.1,
+   "mirror": 0,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "paruh": {
+   "kulit": 21,
+   "warna": "#D9A43C",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.2,
+   "mirror": 0,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "tanduk": {
+   "kulit": 21,
+   "warna": "#5A4C3E",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.3,
+   "mirror": 0.03,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "moncong": {
+   "kulit": 21,
+   "warna": "#C99C8C",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.25,
+   "mirror": 0.02,
+   "vary": 0.03,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "mata": {
+   "kulit": 21,
+   "warna": "#17130F",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 1.0,
+   "mirror": 0.25,
+   "vary": 0.0,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kertas": {
+   "kulit": 21,
+   "warna": "#F1EEE4",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.05,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "kardus": {
+   "kulit": 21,
+   "warna": "#B98F5E",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0,
+   "mirror": 0,
+   "vary": 0.12,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  },
+  "roti": {
+   "kulit": 21,
+   "warna": "#D7A65A",
+   "tile": [
+    1.2,
+    1.2
+   ],
+   "rough": 0.0,
+   "shine": 0.05,
+   "mirror": 0,
+   "vary": 0.2,
+   "splash": 0.0,
+   "grid": 0.0,
+   "moss": 0.0,
+   "sway": 0.0,
+   "bening": 0.0
+  }
+ }
+}

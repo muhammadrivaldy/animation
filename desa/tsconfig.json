@@ -1,0 +1,1 @@
+{"extends": "../tsconfig.json", "compilerOptions": {"paths": {"@bank/*": ["../../animation-bank/*"]}}, "include": ["."]}

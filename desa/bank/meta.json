@@ -1,0 +1,103 @@
+{
+  "id": "desa-sumber-asri",
+  "name": "Desa Sumber Asri",
+  "kind": "scene",
+  "description": "A whole Javanese lowland village at real size (about 300 x 220 m, rice fields to the horizon) for every video that happens in the desa. Gapura, winding asphalt, concrete and paving roads with drains, power poles and messy cables, 74 houses with rooms inside, masjid with menara, SD, SMP, balai desa with pendopo, Kopdes Merah Putih, gedung serbaguna, taman with beringin, pemancingan, chicken, cow and goat farms, warung, bengkel, pos ronda, makam, kali with bridge, parked BeAT and NMAX. Brings its own sun, sky and haze; detail and shadows follow the camera.",
+  "tags": [
+    "desa",
+    "village",
+    "kampung",
+    "jawa",
+    "jalan",
+    "sawah",
+    "masjid",
+    "sekolah",
+    "peternakan",
+    "motor",
+    "map",
+    "realistic",
+    "blender"
+  ],
+  "export": "DesaSumberAsri",
+  "space": "world",
+  "props": {
+    "tempat": {
+      "type": "enum",
+      "values": [
+        "udara",
+        "gapura",
+        "sd",
+        "kelas",
+        "masjid",
+        "masjid-dalam",
+        "kampung-utara",
+        "pemancingan",
+        "jembatan",
+        "kambing",
+        "taman",
+        "balai-desa",
+        "gedung-serbaguna",
+        "kopdes",
+        "smp",
+        "kampung-selatan",
+        "sapi",
+        "ayam"
+      ],
+      "default": "udara",
+      "doc": "Moves the camera to a place; look around freely from there"
+    },
+    "atap": {
+      "type": "boolean",
+      "default": true,
+      "doc": "false takes the roofs and ceilings off, to look into the rooms"
+    },
+    "tumbuhan": {
+      "type": "boolean",
+      "default": true,
+      "doc": "Trees, grass and rice"
+    },
+    "angin": {
+      "type": "number",
+      "min": 0,
+      "max": 1.5,
+      "step": 0.05,
+      "default": 0.6,
+      "doc": "How strongly leaves and cloth move with t"
+    },
+    "cahaya": {
+      "type": "boolean",
+      "default": true,
+      "doc": "Its own sun, shadows and haze; false when the video brings its own"
+    }
+  },
+  "needs": [
+    "t"
+  ],
+  "deps": {
+    "core": 1,
+    "assets": {
+      "pohon-mangga": 2,
+      "pohon-beringin": 2,
+      "pohon-bambu": 2,
+      "pohon-pisang": 2,
+      "kopdes-merah-putih": 1,
+      "gedung-aula": 2
+    }
+  },
+  "preview": {
+    "camera": {
+      "p": [
+        -24,
+        62,
+        158
+      ],
+      "target": [
+        2,
+        0,
+        14
+      ],
+      "fov": 46
+    }
+  },
+  "origin": "animation/desa: Blender scripts in desa/source, map in desa/layout.ts, packed and written by desa/bank/pak.mjs, gambar.py and buat.mjs"
+}
