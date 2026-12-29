@@ -1,0 +1,111 @@
+{
+	"id": "cakar-ayam-rebar-cage",
+	"name": "Cakar Ayam Footing (rebar cage + poured)",
+	"kind": "3d",
+	"description": "Realistic cakar ayam footing modelled in Blender, from bare rebar cage to poured concrete: ribbed D13 mat in two layers, bent into a box and tied with kawat, column stek, sengkang with 135° hooks, tahu beton over the lantai kerja. Mill scale, patches of rust and flakes on the steel; concrete with board marks, wet while it rises. Props: lower the cage in, rust it, tilt the stek, and pour the telapak + pedestal (solid or see-through).",
+	"tags": [
+		"cakar-ayam",
+		"foundation",
+		"rebar",
+		"footing",
+		"concrete",
+		"pour",
+		"construction",
+		"site-cutaway",
+		"realistic",
+		"blender"
+	],
+	"export": "CakarAyamRebarCage",
+	"space": "local",
+	"props": {
+		"drop": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "0 = cage hovering 1.6 m above, 1 = seated on the decking"
+		},
+		"hoops": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Sengkang up the column pop in (scale from the column axis)"
+		},
+		"rust": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Bars turn rusty and rust flakes appear (besi karatan)"
+		},
+		"tilt": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Column stek leans 9 degrees (the 'kalau langsung dicor' mistake); 0 = straight"
+		},
+		"pour": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Concrete pour: 0 = bare rebar, 0..0.5 telapak (90x90x25 cm) rises, 0.5..1 pedestal (20x20 cm) rises. 1 = fully poured"
+		},
+		"pourStyle": {
+			"type": "enum",
+			"values": [
+				"solid",
+				"ghost"
+			],
+			"default": "solid",
+			"doc": "solid = opaque concrete hides the rebar (stek sticks out of the pedestal); ghost = see-through concrete so the rebar stays visible inside"
+		},
+		"base": {
+			"type": "boolean",
+			"default": true,
+			"doc": "Show the lantai kerja slab and the tahu beton under the cage"
+		}
+	},
+	"needs": [],
+	"deps": {
+		"core": 1,
+		"assets": {}
+	},
+	"preview": {
+		"camera": {
+			"p": [
+				3.6,
+				2.4,
+				4.2
+			],
+			"target": [
+				0,
+				1,
+				0
+			],
+			"fov": 40
+		},
+		"timeline": {
+			"seconds": 5,
+			"props": {
+				"pour": [
+					0,
+					1
+				]
+			}
+		}
+	},
+	"origin": "animation/blender-pilot/source/cakar_ayam.py (Blender 5.2) + blender-pilot/assets/cakar-ayam-rebar-cage/asset.tsx"
+}

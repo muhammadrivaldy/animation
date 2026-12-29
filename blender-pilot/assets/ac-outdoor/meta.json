@@ -1,0 +1,23 @@
+{
+	"id": "ac-outdoor",
+	"name": "AC Outdoor Unit",
+	"kind": "3d",
+	"description": "Realistic outdoor unit of a split air conditioner (about 1 PK, 78 x 54 x 28 cm) modelled in Blender and finished on every side: folded casing with a deep fan opening, turning fan, motor and wire guard, pressed louvres, screws, rating plate, brass valves, condenser coil at the back, bolted angle brackets and taped pipes into the wall. Hangs on a wall or stands on the ground.",
+	"tags": ["ac", "air-conditioner", "outdoor", "kompresor", "kondensor", "elektronik", "house", "props", "site-cutaway", "realistic", "blender"],
+	"export": "AcOutdoor",
+	"space": "local",
+	"props": {
+		"speed": {"type": "number", "min": 0, "max": 6, "step": 0.1, "default": 0, "doc": "Fan turns per second, driven by t (0 = off, 2-3 looks right). Keep it constant within a shot"},
+		"bracket": {"type": "boolean", "default": true, "doc": "Wall brackets with bolts; off = the unit stands on its feet at y = 0"},
+		"pipes": {"type": "boolean", "default": true, "doc": "Taped refrigerant pipes that rise and enter the wall 0.95 m above the feet"},
+		"dirt": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0.25, "animated": true, "doc": "0 = new, 1 = never cleaned: dusty coil and fan, rain streaks, rusty brackets"},
+		"color": {"type": "color", "default": "#F1F0EA", "doc": "Colour of the casing"}
+	},
+	"needs": ["t"],
+	"deps": {"core": 1, "assets": {}},
+	"preview": {
+		"camera": {"p": [0.95, 0.75, 1.75], "target": [0.03, 0.3, 0.1], "fov": 40},
+		"timeline": {"seconds": 4, "props": {"dirt": [0, 1], "speed": [2, 2]}}
+	},
+	"origin": "animation/blender-pilot/source/ac_outdoor.py + ac.py (Blender 5.2) + blender-pilot/assets/ac-outdoor/asset.tsx"
+}

@@ -1,0 +1,25 @@
+{
+	"id": "kopdes-merah-putih",
+	"name": "Gedung Koperasi Desa Merah Putih",
+	"kind": "3d",
+	"description": "The standard Koperasi Desa/Kelurahan Merah Putih building (30 x 20 m) at real size, modelled in Blender from the official DED drawings and finished like the completed buildings: maroon spandek roof with zincalume trim, black lattice beams, six shop bays with folding steel doors and glass fronts, canopy, sign wall with logo, loading bay with gate, spandek-clad sides, trusses, rooms and stock inside. The shop doors and the gate fold open, the roof goes on sheet by sheet.",
+	"tags": ["kopdes", "koperasi", "merah-putih", "kdkmp", "gedung", "gudang", "building", "shop", "warehouse", "spandek", "site-cutaway", "realistic", "blender"],
+	"export": "KopdesMerahPutih",
+	"space": "local",
+	"props": {
+		"doors": {"type": "number", "min": 0, "max": 6, "step": 0.05, "default": 0, "animated": true, "doc": "How many shop doors are folded open (0 = all shut, 6 = all open); they open one after another"},
+		"gate": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0, "animated": true, "doc": "Warehouse gate in the loading bay: 0 = shut, 1 = folded open"},
+		"roof": {"type": "number", "min": 0, "max": 1, "step": 0.01, "default": 1, "animated": true, "doc": "Roof sheets laid from left to right; 0 shows the trusses, purlins and rooms"},
+		"village": {"type": "string", "default": "", "doc": "Raised letters under the sign, e.g. DESA SUKAMAJU (A-Z, 0-9, dot, dash)"},
+		"stock": {"type": "boolean", "default": true, "doc": "Shelves with goods in the shop, sacks on pallets in the warehouse"},
+		"yard": {"type": "boolean", "default": true, "doc": "Concrete yard in front (31 x 9.5 m)"},
+		"acSpeed": {"type": "number", "min": 0, "max": 6, "step": 0.1, "default": 0, "doc": "Fan turns per second of the two outdoor AC units on the left wall, driven by t (0 = off, 2-3 looks right)"}
+	},
+	"needs": ["t"],
+	"deps": {"core": 1, "assets": {"ac-outdoor": 1}},
+	"preview": {
+		"camera": {"p": [25, 5.5, 31], "target": [0.5, 3.2, 3], "fov": 44},
+		"timeline": {"seconds": 5, "props": {"doors": [0, 4], "gate": [0, 1]}}
+	},
+	"origin": "animation/blender-pilot/source/kopdes.py (Blender 5.2) + blender-pilot/assets/kopdes-merah-putih/asset.tsx; sizes and sources in blender-pilot/docs/kopdes-merah-putih.md"
+}

@@ -1,0 +1,153 @@
+{
+	"id": "rangka-atap-baja-ringan",
+	"name": "Rangka atap baja ringan (C75)",
+	"kind": "3d",
+	"description": "Realistic cold-formed steel (baja ringan C75) roof frame modelled in Blender. Sits on main-house (same HOUSE/ROOF layout, world space, cut at z = 0): kuda-kuda of lipped, grooved C75 with the webs lapped over the chords and two or three screws at every joint, bent angkur brackets with dynabolt on the ring balok, strap bracing, nok and hat-channel reng screwed at every truss, spaced for the genteng courses. Each part has its own 0..1 progress, plus one truss lying on the ground that gets assembled member by member (rakit) and a back-to-front wipe for reveals. For renovation videos (ganti rangka kayu ke baja ringan).",
+	"tags": [
+		"baja-ringan",
+		"rangka-atap",
+		"roof",
+		"truss",
+		"kuda-kuda",
+		"reng",
+		"bracing",
+		"angkur",
+		"renovasi",
+		"site-cutaway",
+		"realistic",
+		"blender"
+	],
+	"export": "RangkaAtapBajaRingan",
+	"space": "world",
+	"props": {
+		"angkur": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Brackets + dynabolt on the ring balok, one pair per truss, back first."
+		},
+		"kudaKuda": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Trusses lowered onto the brackets one by one, back first."
+		},
+		"bracing": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "X-straps in the roof plane (end bays + middle bay)."
+		},
+		"nok": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Ridge member."
+		},
+		"reng": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Hat-channel reng, eave first (≈ one genteng course apart)."
+		},
+		"rakit": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "One truss lying flat on the ground: members appear in assembly order (0–0.8), screws pop last (0.8–1)."
+		},
+		"rakitX": {
+			"type": "number",
+			"min": -10,
+			"max": 10,
+			"step": 0.1,
+			"default": 4.2,
+			"doc": "Ground truss position x (yard)."
+		},
+		"rakitZ": {
+			"type": "number",
+			"min": -10,
+			"max": 10,
+			"step": 0.1,
+			"default": -3,
+			"doc": "Ground truss position z (its foot; it lies towards −z)."
+		},
+		"highlight": {
+			"type": "enum",
+			"values": [
+				"none",
+				"angkur",
+				"kuda-kuda",
+				"bracing",
+				"nok",
+				"reng"
+			],
+			"default": "none",
+			"doc": "Tint one part yellow."
+		},
+		"wipe": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Reveal from the back gable to the front cut, 1 = whole frame (hook wipe)."
+		}
+	},
+	"needs": [],
+	"deps": {
+		"core": 1,
+		"assets": {}
+	},
+	"preview": {
+		"camera": {
+			"p": [
+				8.2,
+				4.6,
+				7.4
+			],
+			"target": [
+				0,
+				2.5,
+				-3
+			],
+			"fov": 38
+		},
+		"context": [
+			"ground"
+		],
+		"timeline": {
+			"seconds": 4,
+			"props": {
+				"kudaKuda": [
+					0,
+					1
+				],
+				"reng": [
+					0,
+					1
+				]
+			}
+		}
+	},
+	"origin": "animation/blender-pilot/source/rangka_atap.py (Blender 5.2) + blender-pilot/assets/rangka-atap-baja-ringan/asset.tsx"
+}

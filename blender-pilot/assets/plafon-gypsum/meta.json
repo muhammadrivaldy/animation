@@ -1,0 +1,94 @@
+{
+	"id": "plafon-gypsum",
+	"name": "Plafon gypsum (rangka hollow)",
+	"kind": "3d",
+	"description": "Realistic gypsum ceiling for the main-house living room, modelled in Blender (world space, cut at z = 0), built in order: hollow 40/40 frame at 60 cm with angle hangers up to the trusses (rangka), staggered 1.2 × 2.4 m boards with tapered edges pushed up and screwed one by one (panel), then compound on the joints and screw heads and paint rolled on in lanes (cat). Pairs with main-house (plafon = 0) and rangka-atap-baja-ringan.",
+	"tags": [
+		"plafon",
+		"gypsum",
+		"ceiling",
+		"hollow",
+		"renovasi",
+		"interior",
+		"site-cutaway",
+		"realistic",
+		"blender"
+	],
+	"export": "PlafonGypsum",
+	"space": "world",
+	"props": {
+		"rangka": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Hollow grid + hangers, runners first."
+		},
+		"panel": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Gypsum boards pushed up and screwed, front row first."
+		},
+		"cat": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "0 to 0.45: joints and screw heads filled, front to back. 0.5 to 1: painted lane by lane."
+		},
+		"highlight": {
+			"type": "boolean",
+			"default": false,
+			"doc": "Tint the boards yellow."
+		}
+	},
+	"needs": [],
+	"deps": {
+		"core": 1,
+		"assets": {}
+	},
+	"preview": {
+		"camera": {
+			"p": [
+				3.5,
+				1.2,
+				4.5
+			],
+			"target": [
+				0,
+				2.8,
+				-3
+			],
+			"fov": 40
+		},
+		"context": [
+			"ground"
+		],
+		"timeline": {
+			"seconds": 4,
+			"props": {
+				"rangka": [
+					0,
+					1
+				],
+				"panel": [
+					0,
+					1
+				],
+				"cat": [
+					0,
+					1
+				]
+			}
+		}
+	},
+	"origin": "animation/blender-pilot/source/plafon.py (Blender 5.2) + blender-pilot/assets/plafon-gypsum/asset.tsx"
+}

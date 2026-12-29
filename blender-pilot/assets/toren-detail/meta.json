@@ -1,0 +1,115 @@
+{
+	"id": "toren-detail",
+	"name": "Toren Air (detailed)",
+	"kind": "3d",
+	"description": "Realistic rooftop water tank (toren / tandon ~1000 L) modelled in Blender: ribbed moulded body with seam, scuffs, dust and algae runs, screw lid with vent, worn sticker, 3-layer wall, glued PVC pipes, brass float valve and stop kran, on a bolted angle-steel stand with gussets, bracing, ladder, rust and a chequer-plate platform. Cutaway shows the water with ripples, the float valve and the inflow.",
+	"tags": [
+		"toren",
+		"tandon",
+		"water-tank",
+		"plumbing",
+		"roof",
+		"house",
+		"site-cutaway",
+		"realistic",
+		"blender"
+	],
+	"export": "TorenDetail",
+	"space": "local",
+	"props": {
+		"color": {
+			"type": "color",
+			"default": "#E98A3B",
+			"doc": "Tank colour: #E98A3B orange, #3E7CC0 blue (the neighborhood presets)"
+		},
+		"level": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0.7,
+			"animated": true,
+			"doc": "Water level inside (shown when cutaway > 0); the float ball follows it and shuts at 1"
+		},
+		"cutaway": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Opens a wedge (up to 100 deg, centred on +z) to show the 3-layer wall, water and float valve"
+		},
+		"inflow": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Water stream from the float valve + ripples (needs cutaway, stops when the tank is full)"
+		},
+		"valve": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Stop kran handle on the outlet: 1 = open (along the pipe), 0 = closed (across)"
+		},
+		"standHeight": {
+			"type": "number",
+			"min": 0,
+			"max": 4,
+			"step": 0.1,
+			"default": 2.6,
+			"doc": "Height of the steel stand in metres; below 0.3 the tank sits on a plate on the ground/dak"
+		},
+		"label": {
+			"type": "boolean",
+			"default": true,
+			"doc": "Brand-neutral capacity sticker on the side"
+		}
+	},
+	"needs": [
+		"t"
+	],
+	"deps": {
+		"core": 1,
+		"assets": {}
+	},
+	"preview": {
+		"camera": {
+			"p": [
+				4.4,
+				3.7,
+				5.6
+			],
+			"target": [
+				0,
+				2.05,
+				0
+			],
+			"fov": 40
+		},
+		"timeline": {
+			"seconds": 5,
+			"props": {
+				"cutaway": [
+					0,
+					1
+				],
+				"level": [
+					0.25,
+					0.85
+				],
+				"inflow": [
+					1,
+					1
+				]
+			}
+		}
+	},
+	"origin": "animation/blender-pilot/source/toren.py (Blender 5.2) + blender-pilot/assets/toren-detail/asset.tsx"
+}

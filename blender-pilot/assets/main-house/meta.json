@@ -1,0 +1,238 @@
+{
+	"id": "main-house",
+	"name": "Main house",
+	"kind": "3d",
+	"description": "The hero house of the caritukang videos, modelled in Blender to the mango tree's realism standard. By default a whole house: plastered front with two barred windows, luifel, wall lamp and roster in the gable, roof running on over it. potong 1 = the cut view (as v4 always was): sectioned at z = 0 with every brick and mortar joint of the cut walls, slab, wooden kuda-kuda and the furnished living room in sight; animate potong 0 → 1 to take the front away from right to left. Scenes that show the inside, the furniture (perabot, terpal), the ceiling (plafon) or the section need potong 1. Wooden kuda-kuda with bolted plates, gording, usuk and reng under genteng plentong, each with its own firing colour, algae and lichen, bubungan in mortar, listplang, lambersering, talang with downpipe; split batu alam plinth; panel door, casement windows with louvres and teralis, AC outdoor unit, prepaid kWh meter and MCB; optional yard with grass, gravel, slabs and shrubs. Painted, weathered surfaces with relief, soft toon light and ink outlines. Same size, other props, animations and exports as v4; the materials prop m is no longer needed. With rangka-atap-baja-ringan (roof layers at 0) use potong 1: that frame has no front overhang. plafon-gypsum goes with plafon 0.",
+	"tags": [
+		"house",
+		"building",
+		"cutaway",
+		"construction",
+		"caritukang",
+		"renovasi",
+		"atap",
+		"roof",
+		"rangka-kayu",
+		"rayap",
+		"plafon",
+		"genteng",
+		"perabot",
+		"realistic",
+		"blender",
+		"whole-house",
+		"facade"
+	],
+	"export": "MainHouse",
+	"space": "world",
+	"props": {
+		"potong": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "0 = the whole house, 1 = cut open at z = 0 (the old cut view). In between, the front is taken away from right to left."
+		},
+		"crack": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Settlement cracks, 0 = none, 1 = fully grown. On the front wall too while the house is whole."
+		},
+		"good": {
+			"type": "boolean",
+			"default": false,
+			"doc": "Show the correct structure: sloof under the walls, kolom praktis, ring balok. The rebar shows only in the cut view."
+		},
+		"genteng": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Genteng courses present, 1 = full roof. Taken down from the ridge, laid back from the eave."
+		},
+		"reng": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Reng (battens) present: ridge ones leave first."
+		},
+		"usuk": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Usuk (rafters) present: front ones leave first."
+		},
+		"gording": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Gording (purlins) + nok present: nok leaves first, then top to bottom."
+		},
+		"kudaKuda": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Wooden kuda-kuda present: front truss leaves first, lifted off."
+		},
+		"plafon": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Plafon gypsum panels present: front panels fall first."
+		},
+		"listplang": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Listplang + soffit present."
+		},
+		"rayap": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Termite rot on the wooden roof: wood goes red-brown and grooved, mud trails and holes grow on the front truss."
+		},
+		"xray": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Genteng, reng and usuk turn transparent so the rangka shows."
+		},
+		"highlight": {
+			"type": "enum",
+			"values": [
+				"none",
+				"genteng",
+				"reng",
+				"usuk",
+				"plafon",
+				"gording",
+				"kuda-kuda"
+			],
+			"default": "none",
+			"doc": "Tint one roof layer yellow (the one being named)."
+		},
+		"perabot": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Loose furniture carried out through the door, 0 = all inside, 1 = all out (seen best with potong 1). Order: meja, kursi, sofa, meja-samping, tanaman (perabotWindow())."
+		},
+		"terpal": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Blue terpal dropping over the bookshelf."
+		},
+		"pintu": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Front door swing, 0 = closed, 1 = wide open."
+		},
+		"mcb": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "MCB lever, 1 = on (green), 0 = off (red)."
+		},
+		"lampu": {
+			"type": "enum",
+			"values": [
+				"none",
+				"mati",
+				"nyala"
+			],
+			"default": "none",
+			"doc": "Ceiling lamp at LAMP_ANCHOR."
+		},
+		"halaman": {
+			"type": "boolean",
+			"default": false,
+			"doc": "Optional yard for standalone shots: lawn on a cut soil block, kerikil drip line with kerb, stepping slabs from the door, shrubs. Leave off inside scenes that bring their own ground."
+		}
+	},
+	"needs": [
+		"matrix"
+	],
+	"deps": {
+		"core": 1,
+		"assets": {}
+	},
+	"preview": {
+		"camera": {
+			"p": [
+				8.2,
+				4.6,
+				7.4
+			],
+			"target": [
+				0,
+				1.5,
+				-3
+			],
+			"fov": 38
+		},
+		"timeline": {
+			"seconds": 4,
+			"props": {
+				"genteng": [
+					1,
+					0
+				],
+				"reng": [
+					1,
+					0.4
+				],
+				"rayap": [
+					0,
+					1
+				]
+			}
+		}
+	},
+	"origin": "animation/blender-pilot/source/rumah*.py (Blender), after main-house v4"
+}

@@ -1,0 +1,159 @@
+{
+	"id": "gedung-aula",
+	"name": "Gedung aula / serbaguna (resepsi, pintu darurat)",
+	"kind": "3d",
+	"description": "A 12 × 14 m gedung serbaguna dressed for a resepsi pernikahan, modelled in Blender to the mango tree's realism standard. By default a whole building: plastered gable front with raised GEDUNG SERBAGUNA letters, terracotta roster, porch on two columns, panelled entrance doors and four tall windows, spandek roof with ridge cap, screws, gutters and downpipes, andesite plinth, wall columns, exit canopy. potong 1 = the cut view (as v1 always was): sectioned at z = 0 with bricks, mortar, slab, bolted angle trusses and channel purlins in sight, and the room open to the camera; animate potong 0 → 1 to take the front away from right to left. Scenes that show the room need potong 1 (or a camera inside). Every window has two timber sashes that open outwards on casement stays hidden inside the frame, no bars; jendela 0 → 1 swings them open. Inside: 60×60 tiles, timber wainscot, gypsum ceiling with three trays, crystal chandeliers, ceiling swags, curtains, 72 covered chairs with gold bows, maroon aisle carpet, buffet with roll-top chafing dishes, the pelaminan (arched white-gold backdrop, carved seats, rose garlands, flower stands), speakers, APAR and a lit KELUAR sign. In the right wall (x = +6) a 1.8 m exit double door: arah 'luar' opens out with a panic bar (palang dorong, rods and latches) on the inside, 'dalam' opens into the hall with pull handles; buka swings both leaves, palangTekan presses the bar, sorot glows the leaves or the bar, busur draws both swing arcs. janur: penjor at the exit and the front, papan bunga beside the exit. Painted, weathered surfaces with relief, soft toon light and ink outlines. Same size, exports and other props as v1. For egress / fire-safety topics (arah bukaan pintu darurat) and any event-hall scene.",
+	"tags": [
+		"aula",
+		"gedung",
+		"serbaguna",
+		"hall",
+		"resepsi",
+		"pernikahan",
+		"wedding",
+		"pintu-darurat",
+		"exit",
+		"panic-bar",
+		"evakuasi",
+		"kebakaran",
+		"interior",
+		"cutaway",
+		"realistic",
+		"site-cutaway",
+		"blender",
+		"whole-building",
+		"facade",
+		"balai-warga"
+	],
+	"export": "GedungAula",
+	"space": "local",
+	"props": {
+		"potong": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "0 = the whole hall, 1 = cut open at z = 0 (the old cut view). In between, the front is taken away from right to left."
+		},
+		"jendela": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Opens every window outwards: 0 shut, 1 fully open."
+		},
+		"arah": {
+			"type": "enum",
+			"values": [
+				"luar",
+				"dalam"
+			],
+			"default": "luar",
+			"doc": "Exit door opens out (with panic bar) or into the hall."
+		},
+		"buka": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Both exit leaves, 0 = shut, 1 = open 90°."
+		},
+		"palangTekan": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Panic bar pressed (arah luar)."
+		},
+		"sorot": {
+			"type": "enum",
+			"values": [
+				"none",
+				"pintu",
+				"palang"
+			],
+			"default": "none",
+			"doc": "Part that glows."
+		},
+		"sorotWarna": {
+			"type": "color",
+			"default": "#2BB673",
+			"doc": "Glow colour."
+		},
+		"sorotK": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Glow strength."
+		},
+		"busur": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Swing arcs on the floor."
+		},
+		"busurWarna": {
+			"type": "color",
+			"default": "#2BB673",
+			"doc": "Arc colour."
+		},
+		"lampu": {
+			"type": "boolean",
+			"default": true,
+			"doc": "Lamps on: glowing bulbs, shades and signs, and warm point lights inside."
+		},
+		"janur": {
+			"type": "boolean",
+			"default": true,
+			"doc": "Penjor at the exit and at the front, papan bunga beside the exit."
+		}
+	},
+	"needs": [],
+	"deps": {
+		"core": 1,
+		"assets": {}
+	},
+	"preview": {
+		"camera": {
+			"p": [
+				17,
+				8.5,
+				19
+			],
+			"target": [
+				1.2,
+				2.6,
+				-3.5
+			],
+			"fov": 40
+		},
+		"timeline": {
+			"seconds": 4,
+			"props": {
+				"buka": [
+					0,
+					1
+				],
+				"palangTekan": [
+					0,
+					1
+				]
+			}
+		}
+	},
+	"origin": "animation/blender-pilot/source/aula.py, aula_kulit.py, aula_dinding.py, aula_atap.py, aula_luar.py, aula_isi.py, aula_pesta.py (first version: animation/pintu-rumah)"
+}

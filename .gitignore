@@ -13,6 +13,9 @@ dist/
 #  - assets/audio: ElevenLabs take downloads + raw SFX; the processed files used by renders live in public/
 assets/
 
+# blender-pilot/assets holds bank-ready asset modules, models and surfaces (not raw media)
+!blender-pilot/assets/
+
 # Local Claude Code settings (per-machine permissions)
 .claude/settings.local.json
 

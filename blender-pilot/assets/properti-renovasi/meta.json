@@ -1,0 +1,97 @@
+{
+	"id": "properti-renovasi",
+	"name": "Properti renovasi atap",
+	"kind": "3d",
+	"description": "Small site props for roof renovation scenes, one per `item`: aluminium ladder leaning on a wall, genteng stacked on edge (fills/empties with jumlah), cordless drill with a spinning masonry bit, a termite-eaten length of kuda-kuda timber whose cut face opens into the hollow galleries (kayu kopong), trestle work table, strapped bundle of C75 baja ringan (empties with jumlah) and a pile of old roof timber. Photoreal: brushed box-section ladder with D rungs, swivel rubber shoes, safety label and mortar splashes; real interlocking clay tile profile, mostly weathered old tiles with lichen; drill modelled in Blender with a two-part casing, seam, screws, cut vents, rubber overmould, numbered torque ring, ribbed chuck with jaws, clip-on battery and a twisted carbide-tipped bit; kopong timber with growth rings, galleries along the rings, a real hollow core, mud tubes and exit holes; splayed sawhorses and board top with mortar spatter, pencil, nails; lipped C75 pairs in zincalume with printed markings on skids with blue steel straps and seals; old timber with checks, end grain, old paint and rusty bent nails; PBR with sky reflections, filmic response and contact shadows.",
+	"tags": [
+		"properti",
+		"props",
+		"tangga",
+		"ladder",
+		"genteng",
+		"bor",
+		"drill",
+		"kayu",
+		"rayap",
+		"meja-kerja",
+		"baja-ringan",
+		"renovasi",
+		"site-cutaway",
+		"photoreal",
+		"realistic",
+		"blender"
+	],
+	"export": "PropertiRenovasi",
+	"space": "local",
+	"props": {
+		"item": {
+			"type": "enum",
+			"values": [
+				"tangga",
+				"tumpukan-genteng",
+				"bor",
+				"kayu-kopong",
+				"meja-kerja",
+				"ikatan-baja",
+				"kayu-bekas"
+			],
+			"default": "tumpukan-genteng"
+		},
+		"jumlah": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 1,
+			"animated": true,
+			"doc": "Fill of the stack / bundle (tumpukan-genteng, ikatan-baja)."
+		},
+		"putar": {
+			"type": "number",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0,
+			"animated": true,
+			"doc": "Drill chuck spin (bor), 1 = six turns."
+		},
+		"tinggi": {
+			"type": "number",
+			"min": 1.5,
+			"max": 6,
+			"step": 0.1,
+			"default": 3.6,
+			"doc": "Ladder length (tangga)."
+		}
+	},
+	"needs": [],
+	"deps": {
+		"core": 1,
+		"assets": {}
+	},
+	"preview": {
+		"camera": {
+			"p": [
+				1.8,
+				1.4,
+				2.2
+			],
+			"target": [
+				0,
+				0.2,
+				-0.4
+			],
+			"fov": 40
+		},
+		"timeline": {
+			"seconds": 4,
+			"props": {
+				"jumlah": [
+					0,
+					1
+				]
+			}
+		}
+	},
+	"origin": "v2 with the drill (item bor) rebuilt: animation/blender-pilot/source/bor.py (Blender 5.2) + blender-pilot/assets/properti-renovasi/asset.tsx"
+}
