@@ -13,7 +13,7 @@ A repeatable pipeline. This skill folder is self-contained:
 | `examples/cakar-ayam/` | The finished reference video **Pondasi Cakar Ayam**: `script.md` (approved plan), `caption.md` (Instagram caption), `Thumbnail.tsx` (cover) + all its code. Render `out/cakar-ayam.mp4` (4 pairs, 62.8 s at 1.14×). |
 | `scripts/scaffold.sh` | Creates a new video folder at the repo root from the kit + example. |
 | `scripts/audio.sh`, `scripts/sheet.sh` | VO/SFX processing, still contact sheets. |
-| `references/` | Locked specs, planning templates, production steps. |
+| `references/` | Locked specs, the realistic asset standard, planning templates, production steps. |
 
 **Repo layout: one video per root folder.** Each video lives in `<repo root>/<slug>/` with its own `index.ts`, `Root.tsx`, scenes, `Thumbnail.tsx`, `script.md`, `caption.md` and a copy of `kit/`. Only `public/` is shared:
 `public/sfx/` (SFX library) and `public/caritukang-screen.mp4` serve every video. A video's own VO lives inside its folder (`<slug>/vo`, already at the 1.14× pace) and is bundled through the generated `<slug>/vo.ts`.
@@ -27,7 +27,7 @@ Talk to the user in casual Indonesian ("gue/lu"). The narration speaks to the vi
 
 Exact values and code live in **`references/locked-specs.md`**. Read it before writing any code.
 
-1. **Animation style.** Site Cutaway 3D. Toon materials with procedural textures. The soil is a section cut. The background is a lively neighbourhood. The camera moves actively, with hard cuts between sections and a loop back to the first shot. There are no callout cards and no 3D arrows.
+1. **Animation style.** Site Cutaway 3D. Toon materials. **Every asset in a new video must be as realistic as the approved Blender mango tree: read `references/realistic-assets.md` before planning or modelling any asset.** The soil is a section cut. The background is a lively neighbourhood. The camera moves actively, with hard cuts between sections and a loop back to the first shot. There are no callout cards and no 3D arrows.
 2. **CC styling.** `QuickCaptions`: 1–3 words per chunk, timed to the VO words. Key words get coloured pills (red = masalah, yellow = istilah/angka, green = solusi). No trailing "." or ",".
 3. **caritukang.co badge.** `BrandTag`, always on, right under the CC. It pulses while the VO says the domain.
 4. **Topic header.** `TopicHeader` at the top centre: a yellow category tag, a title, and a one-line promise subtitle. It is hidden during the CTA.
@@ -61,7 +61,7 @@ Go one phase at a time. End each phase with a short question and wait for the us
    - the shot and camera move;
    - what moves, and on which spoken word;
    - the colour state (red = problem, green = fix);
-   - which existing kit parts are reused and what must be modelled new.
+   - which existing kit parts are reused and what must be modelled new, including parts that still lack a realistic version (`references/realistic-assets.md`, Status).
 4. **Latar tempat.** For each section, describe the place: street, inside a room, roof, site pit, and so on.
    - Note the time of day and the continuity between sections.
    - Keep the background lively: neighbours, trees, poles, washing lines.

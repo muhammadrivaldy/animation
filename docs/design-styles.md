@@ -26,6 +26,8 @@ git show 6f33314:src/detail/problem/SinkingHouse.tsx
 - **Teks:** kartu putih bergaris tinta, strip warna di kiri kartu, font Noto Sans tebal.
 - **Warna bahaya:** merah `#E5383B`; kuning `#FFD166` untuk titik callout.
 
+**Standar aset (28-12-2026):** untuk video baru, semua aset harus serealistis pohon mangga Blender (`blender-pilot/`). Aturannya ada di skill `caritukang-video/references/realistic-assets.md`. Video lama tidak diubah.
+
 **Cocok untuk:** penjelasan teknis yang perlu dipercaya (gaya yang sudah dipakai di video detail dan sudah kamu setujui). Paling kaya detail, tapi file render-nya paling berat.
 
 ## B · Blueprint X-Ray (`blueprint`)

@@ -11,7 +11,8 @@ The reference implementation is `examples/cakar-ayam/CakarAyamVideo.tsx` togethe
 - **Format:** 1080×1920, 60 fps, h264 at crf 18, audio at 192k.
 - **Materials:**
   - Every solid uses `paint(color, TEX.x)` from `mats.ts`: a 3-band `MeshToonMaterial` over procedural textures from `kit/lib/textures.ts`.
-  - Never use PBR, never load external models, never use image textures.
+  - **Realistic assets (user, 2026-12-28):** in new videos, assets follow `realistic-assets.md`: modelled in Blender by our own scripts, loaded as GLB, with script-painted surfaces, under this same toon light and ink.
+  - Never use PBR, never use downloaded models, never use photo or downloaded textures. Finished videos keep their old assets.
 - **Section cut:**
   - The ground is cut at z = 0 with visible strata (`SoilSection.tsx`): humus, lempung, tanah keras.
   - Pits are clip-plane holes (`pitHole`).
