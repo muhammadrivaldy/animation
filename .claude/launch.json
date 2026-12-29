@@ -6,6 +6,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["remotion", "studio", "rumah-baru-retak/index.ts", "--port", "3011", "--no-open"],
       "port": 3011
+    },
+    {
+      "name": "animation-bank",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/home/rival/Project/selfproject/animation-bank", "run", "dev"],
+      "port": 4600
     }
   ]
 }
